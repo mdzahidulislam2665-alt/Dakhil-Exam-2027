@@ -1,0 +1,184 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d1b;
+    --card: #111a2e;
+    --card2: #17233b;
+    --primary: #6c8cff;
+    --cyan: #35d9e8;
+    --text: #f4f7ff;
+    --muted: #91a0bb;
+    --green: #35d69a;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 18px;
+}
+
+#app {
+    max-width: 650px;
+    margin: auto;
+}
+
+header {
+    padding: 25px 5px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+header h1 span {
+    color: var(--cyan);
+}
+
+header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+section {
+    margin-bottom: 20px;
+}
+
+#countdown-section {
+    background: linear-gradient(135deg, #263d80, #18264e);
+    padding: 25px 18px;
+    border-radius: 22px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+#countdown {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+#clock-section {
+    text-align: center;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+#live-clock {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+#live-date {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+#progress-section,
+#subjects-section,
+#history-section {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+h2 {
+    font-size: 17px;
+    margin-bottom: 17px;
+}
+
+#progress-container {
+    color: var(--cyan);
+    font-size: 14px;
+}
+
+#subject-list {
+    display: grid;
+    gap: 12px;
+}
+
+.subject-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 15px;
+}
+
+.subject-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.subject-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.subject-card button {
+    margin-top: 10px;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    padding: 11px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#add-subject-btn {
+    width: 100%;
+    margin-top: 16px;
+    background: linear-gradient(135deg, #5479ff, #35bfe8);
+}
+
+footer {
+    text-align: center;
+    padding: 20px 10px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    #live-clock {
+        font-size: 27px;
+    }
+}
