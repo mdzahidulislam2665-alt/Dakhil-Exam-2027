@@ -7,7 +7,7 @@
 
     <title>Dakhil Exam-2027</title>
 
-    <meta name="theme-color" content="#080d1b">
+    <meta name="theme-color" content="#071A12">
     <meta name="description" content="Dakhil Exam 2027 Study Planner">
 
     <link rel="manifest" href="./manifest.json">
@@ -26,26 +26,34 @@
 
     <main>
 
+        <!-- Exam Countdown -->
         <section id="countdown-section">
             <div id="countdown"></div>
         </section>
 
+        <!-- Live Clock -->
         <section id="clock-section">
             <div id="live-clock">00:00:00</div>
             <div id="live-date">Loading...</div>
         </section>
 
+        <!-- Today's Progress -->
         <section id="progress-section">
             <h2>Today's Progress</h2>
             <div id="progress-container"></div>
         </section>
 
+        <!-- Study Subjects -->
         <section id="subjects-section">
             <h2>My Study Routine</h2>
             <div id="subject-list"></div>
-            <button id="add-subject-btn">+ Add Subject</button>
+
+            <button id="add-subject-btn">
+                + Add Subject
+            </button>
         </section>
 
+        <!-- Study History -->
         <section id="history-section">
             <h2>Study History</h2>
             <div id="history-list"></div>
@@ -60,9 +68,11 @@
 
 </div>
 
+<!-- JavaScript Files -->
 <script src="./script.js"></script>
 <script src="./register-sw.js"></script>
 <script src="./install.js"></script>
 
 </body>
 </html>
+
