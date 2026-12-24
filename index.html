@@ -1,78 +1,288 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071321">
+<title>Dakhil Exam-2027</title>
 
-    <title>Dakhil Exam-2027</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-    <meta name="theme-color" content="#071A12">
-    <meta name="description" content="Dakhil Exam 2027 Study Planner">
+body{
+    background:linear-gradient(160deg,#071321,#123b50,#071321);
+    color:#e8faff;
+    font-family:Arial,sans-serif;
+    padding:25px 18px;
+}
 
-    <link rel="manifest" href="./manifest.json">
-    <link rel="icon" href="./icon-192.png">
-    <link rel="stylesheet" href="./style.css">
+header{
+    text-align:center;
+    padding:45px 0 55px;
+}
+
+header h1{
+    color:#40eaff;
+    font-size:30px;
+    font-weight:900;
+    text-shadow:0 0 18px #00dfff;
+}
+
+header p{
+    color:#a9c8d8;
+    margin-top:25px;
+    font-size:16px;
+}
+
+.live-box{
+    background:#112b40;
+    border:2px solid #28566e;
+    border-radius:25px;
+    padding:25px 20px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.live-box small{
+    color:#a9c8d8;
+    font-size:15px;
+}
+
+.live-box h2{
+    color:#43eaff;
+    margin-top:12px;
+    font-size:23px;
+}
+
+.exam-box{
+    background:linear-gradient(145deg,#102e46,#14263d);
+    border:2px solid #35dafa;
+    border-radius:35px;
+    padding:35px 18px;
+    text-align:center;
+    box-shadow:0 0 20px #00cfff22;
+}
+
+.exam-box h2{
+    color:#4beaff;
+    font-size:25px;
+}
+
+.exam-box p{
+    color:#b5d0df;
+    margin:28px 0 35px;
+}
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+}
+
+.count{
+    background:#071b2a;
+    border:2px solid #28566e;
+    border-radius:18px;
+    padding:22px 3px;
+}
+
+.count h1{
+    color:#45eaff;
+    font-size:28px;
+}
+
+.count small{
+    display:block;
+    color:#a9c8d8;
+    margin-top:20px;
+    font-size:11px;
+}
+
+.message{
+    color:#65eac0;
+    margin-top:30px;
+    font-size:17px;
+}
+
+.progress-title{
+    color:#43eaff;
+    text-align:center;
+    margin:55px 0 30px;
+    font-size:25px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.stat{
+    background:#142e43;
+    border:2px solid #28566e;
+    border-radius:23px;
+    text-align:center;
+    padding:30px 5px;
+}
+
+.stat h1{
+    color:#45eaff;
+    font-size:29px;
+}
+
+.stat p{
+    color:#a9c8d8;
+    font-size:13px;
+    margin-top:25px;
+}
+
+.progress-bar{
+    height:18px;
+    background:#294557;
+    border-radius:20px;
+    margin-top:30px;
+    overflow:hidden;
+}
+
+#progressFill{
+    height:100%;
+    width:0%;
+    background:#00d9b0;
+}
+
+.subject-title{
+    text-align:center;
+    color:#43eaff;
+    font-size:26px;
+    margin:55px 0 30px;
+}
+</style>
 </head>
 
 <body>
 
-<div id="app">
+<header>
+    <h1>DAILY STUDY TARGET</h1>
+    <p>MY PERSONAL STUDY MANAGEMENT</p>
+</header>
 
-    <header id="header">
-        <h1>Dakhil Exam <span>2027</span></h1>
-        <p>Your Personal Study Dashboard</p>
-    </header>
+<section class="live-box">
+    <div>
+        <small>LIVE TIME</small>
+        <h2 id="clock">00:00:00</h2>
+    </div>
 
-    <main>
+    <div style="text-align:right">
+        <small>TODAY'S DATE</small>
+        <h2 id="today">Loading...</h2>
+    </div>
+</section>
 
-        <!-- Exam Countdown -->
-        <section id="countdown-section">
-            <div id="countdown"></div>
-        </section>
+<section class="exam-box">
+    <h2>🎓 MY EXAM COUNTDOWN</h2>
+    <p>EXAM DATE : 14 MARCH 2027</p>
 
-        <!-- Live Clock -->
-        <section id="clock-section">
-            <div id="live-clock">00:00:00</div>
-            <div id="live-date">Loading...</div>
-        </section>
+    <div class="countdown">
+        <div class="count">
+            <h1 id="days">0</h1>
+            <small>DAYS</small>
+        </div>
 
-        <!-- Today's Progress -->
-        <section id="progress-section">
-            <h2>Today's Progress</h2>
-            <div id="progress-container"></div>
-        </section>
+        <div class="count">
+            <h1 id="hours">0</h1>
+            <small>HOURS</small>
+        </div>
 
-        <!-- Study Subjects -->
-        <section id="subjects-section">
-            <h2>My Study Routine</h2>
-            <div id="subject-list"></div>
+        <div class="count">
+            <h1 id="minutes">0</h1>
+            <small>MINUTES</small>
+        </div>
 
-            <button id="add-subject-btn">
-                + Add Subject
-            </button>
-        </section>
+        <div class="count">
+            <h1 id="seconds">0</h1>
+            <small>SECONDS</small>
+        </div>
+    </div>
 
-        <!-- Study History -->
-        <section id="history-section">
-            <h2>Study History</h2>
-            <div id="history-list"></div>
-        </section>
+    <div class="message" id="message">
+        প্রস্তুতি চালিয়ে যাও!
+    </div>
+</section>
 
-    </main>
+<h2 class="progress-title">📊 TODAY'S PROGRESS</h2>
 
-    <footer>
-        <p>Dakhil Exam 2027</p>
-        <p>Stay Focused • Keep Learning</p>
-    </footer>
+<section class="stats">
+    <div class="stat">
+        <h1 id="total">11</h1>
+        <p>Total Subjects</p>
+    </div>
 
+    <div class="stat">
+        <h1 id="completed">0</h1>
+        <p>Completed</p>
+    </div>
+
+    <div class="stat">
+        <h1 id="percent">0%</h1>
+        <p>Progress</p>
+    </div>
+</section>
+
+<div class="progress-bar">
+    <div id="progressFill"></div>
 </div>
 
-<!-- JavaScript Files -->
-<script src="./script.js"></script>
-<script src="./register-sw.js"></script>
-<script src="./install.js"></script>
+<h2 class="subject-title">📚 MY DAILY SUBJECTS</h2>
+
+<script>
+function updateClock(){
+    const now=new Date();
+
+    document.getElementById("clock").textContent=
+    now.toLocaleTimeString("en-GB");
+
+    document.getElementById("today").textContent=
+    now.toLocaleDateString("en-GB",{
+        day:"2-digit",
+        month:"short",
+        year:"numeric"
+    });
+}
+
+function updateCountdown(){
+    const exam=new Date(2027,2,14,0,0,0);
+    const now=new Date();
+    let diff=exam-now;
+
+    if(diff<=0){
+        document.getElementById("message").textContent=
+        "পরীক্ষার দিন এসে গেছে!";
+        diff=0;
+    }
+
+    const days=Math.floor(diff/86400000);
+    const hours=Math.floor(diff%86400000/3600000);
+    const minutes=Math.floor(diff%3600000/60000);
+    const seconds=Math.floor(diff%60000/1000);
+
+    document.getElementById("days").textContent=days;
+    document.getElementById("hours").textContent=hours;
+    document.getElementById("minutes").textContent=minutes;
+    document.getElementById("seconds").textContent=seconds;
+}
+
+updateClock();
+updateCountdown();
+
+setInterval(updateClock,1000);
+setInterval(updateCountdown,1000);
+</script>
 
 </body>
 </html>
-
