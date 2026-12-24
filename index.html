@@ -4,18 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
+<meta name="theme-color" content="#061629">
 <meta name="description" content="Smart Dakhil Exam Study Planner">
 
 <title>Dakhil Exam-2027</title>
 
-<!-- PWA SETTINGS -->
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 
 <style>
-
 *{
     margin:0;
     padding:0;
@@ -23,8 +21,8 @@
 }
 
 body{
-    background:linear-gradient(160deg,#10091e,#241044,#10091e);
-    color:#f5eaff;
+    background:linear-gradient(160deg,#061629,#0c3155,#061629);
+    color:#f0f7ff;
     font-family:Arial,sans-serif;
     padding:18px 12px;
 }
@@ -35,21 +33,21 @@ header{
 }
 
 header h1{
-    color:#c084fc;
+    color:#38bdf8;
     font-size:27px;
     font-weight:900;
-    text-shadow:0 0 18px #a855f7;
+    text-shadow:0 0 18px #0ea5e9;
 }
 
 header p{
-    color:#c4afd9;
+    color:#a9cce8;
     margin-top:20px;
     font-size:14px;
 }
 
 .live-box{
-    background:#211437;
-    border:2px solid #633a91;
+    background:#102b49;
+    border:2px solid #1765a3;
     border-radius:20px;
     padding:20px 14px;
     display:flex;
@@ -59,32 +57,32 @@ header p{
 }
 
 .live-box small{
-    color:#c4afd9;
+    color:#a9cce8;
     font-size:12px;
 }
 
 .live-box h2{
-    color:#d8a4ff;
+    color:#38bdf8;
     margin-top:10px;
     font-size:19px;
 }
 
 .exam-box{
-    background:linear-gradient(145deg,#291744,#19102d);
-    border:2px solid #a855f7;
+    background:linear-gradient(145deg,#10365b,#091d35);
+    border:2px solid #0284c7;
     border-radius:25px;
     padding:25px 12px;
     text-align:center;
-    box-shadow:0 0 20px #a855f733;
+    box-shadow:0 0 20px #0284c733;
 }
 
 .exam-box h2{
-    color:#d8a4ff;
+    color:#38bdf8;
     font-size:22px;
 }
 
 .exam-box p{
-    color:#d1bde5;
+    color:#c0ddf5;
     margin:22px 0 28px;
 }
 
@@ -95,32 +93,32 @@ header p{
 }
 
 .count{
-    background:#160d27;
-    border:2px solid #633a91;
+    background:#071a30;
+    border:2px solid #1765a3;
     border-radius:13px;
     padding:18px 2px;
 }
 
 .count h1{
-    color:#c084fc;
+    color:#38bdf8;
     font-size:23px;
 }
 
 .count small{
     display:block;
-    color:#c4afd9;
+    color:#a9cce8;
     margin-top:12px;
     font-size:9px;
 }
 
 .message{
-    color:#d8a4ff;
+    color:#38bdf8;
     margin-top:25px;
     font-size:15px;
 }
 
 .progress-title{
-    color:#c084fc;
+    color:#38bdf8;
     text-align:center;
     margin:40px 0 22px;
     font-size:23px;
@@ -133,27 +131,27 @@ header p{
 }
 
 .stat{
-    background:#241538;
-    border:2px solid #633a91;
+    background:#102b49;
+    border:2px solid #1765a3;
     border-radius:17px;
     text-align:center;
     padding:20px 3px;
 }
 
 .stat h1{
-    color:#c084fc;
+    color:#38bdf8;
     font-size:25px;
 }
 
 .stat p{
-    color:#c4afd9;
+    color:#a9cce8;
     font-size:11px;
     margin-top:12px;
 }
 
 .progress-bar{
     height:13px;
-    background:#3b2850;
+    background:#234564;
     border-radius:20px;
     margin-top:20px;
     overflow:hidden;
@@ -162,13 +160,13 @@ header p{
 #progressFill{
     height:100%;
     width:0%;
-    background:#a855f7;
+    background:#0ea5e9;
     transition:width .3s;
 }
 
 .subject-title{
     text-align:center;
-    color:#c084fc;
+    color:#38bdf8;
     font-size:23px;
     margin:40px 0 22px;
 }
@@ -180,8 +178,8 @@ header p{
 }
 
 .subject-card{
-    background:linear-gradient(155deg,#35204f,#1b1030);
-    border:1.5px solid #70449b;
+    background:linear-gradient(155deg,#16446c,#0b2039);
+    border:1.5px solid #2677b5;
     border-radius:20px;
     padding:14px 10px;
     min-width:0;
@@ -191,7 +189,7 @@ header p{
 }
 
 .subject-name{
-    color:#d8a4ff;
+    color:#7dd3fc;
     font-size:17px;
     font-weight:800;
     line-height:1.4;
@@ -201,14 +199,14 @@ header p{
 }
 
 .subject-subtitle{
-    color:#c4afd9;
+    color:#a9cce8;
     font-size:11px;
     min-height:30px;
     margin-top:4px;
 }
 
 .target-label{
-    color:#d1bde5;
+    color:#c0ddf5;
     font-size:11px;
     text-align:center;
     margin-top:5px;
@@ -227,7 +225,7 @@ header p{
 .card-progress{
     width:100%;
     height:10px;
-    background:#3b2850;
+    background:#234564;
     border-radius:20px;
     overflow:hidden;
 }
@@ -235,13 +233,13 @@ header p{
 .card-progress-fill{
     height:100%;
     width:0%;
-    background:#a855f7;
+    background:#0ea5e9;
     border-radius:20px;
     transition:width .3s;
 }
 
 .card-percent{
-    color:#d8a4ff;
+    color:#7dd3fc;
     text-align:center;
     font-size:12px;
     margin:10px 0 15px;
@@ -264,7 +262,7 @@ header p{
 }
 
 .start-btn{
-    background:#a855f7;
+    background:#0284c7;
     color:#ffffff;
 }
 
@@ -274,7 +272,7 @@ header p{
 }
 
 .reset-btn{
-    background:#ff587b;
+    background:#ef476f;
     color:white;
 }
 
@@ -283,7 +281,7 @@ header p{
 }
 
 .done-box{
-    background:#26183a;
+    background:#102b49;
     border-radius:12px;
     padding:12px 8px;
     margin-top:14px;
@@ -296,26 +294,26 @@ header p{
 .done-box input{
     width:22px;
     height:22px;
-    accent-color:#a855f7;
+    accent-color:#0ea5e9;
     flex-shrink:0;
     cursor:pointer;
 }
 
 .done-box label{
-    color:#e1d1f0;
+    color:#d5eaff;
     font-size:12px;
     line-height:1.5;
     cursor:pointer;
 }
 
 .done-box.completed{
-    border:1px solid #a855f7;
-    background:#40235b;
+    border:1px solid #0ea5e9;
+    background:#174b70;
 }
 
 footer{
     text-align:center;
-    color:#b29acb;
+    color:#8db8d9;
     font-size:11px;
     padding:35px 0 15px;
 }
@@ -338,7 +336,6 @@ footer{
         padding:11px 1px;
     }
 }
-
 </style>
 </head>
 
@@ -539,13 +536,11 @@ function getTodayKey(){
     ].join("-");
 }
 
-const todayKey=getTodayKey();
-
 let savedData={};
 
 try{
     savedData=JSON.parse(
-        localStorage.getItem("dakhilDaily_"+todayKey)
+        localStorage.getItem("dakhilDaily_"+getTodayKey())
     ) || {};
 }catch(e){
     savedData={};
