@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,136 +18,136 @@ body{
     background:linear-gradient(160deg,#071321,#123b50,#071321);
     color:#e8faff;
     font-family:Arial,sans-serif;
-    padding:25px 18px;
+    padding:18px 12px;
 }
 
 header{
     text-align:center;
-    padding:45px 0 55px;
+    padding:35px 0 40px;
 }
 
 header h1{
     color:#40eaff;
-    font-size:30px;
+    font-size:27px;
     font-weight:900;
     text-shadow:0 0 18px #00dfff;
 }
 
 header p{
     color:#a9c8d8;
-    margin-top:25px;
-    font-size:16px;
+    margin-top:20px;
+    font-size:14px;
 }
 
 .live-box{
     background:#112b40;
     border:2px solid #28566e;
-    border-radius:25px;
-    padding:25px 20px;
+    border-radius:20px;
+    padding:20px 14px;
     display:flex;
     justify-content:space-between;
     gap:10px;
-    margin-bottom:30px;
+    margin-bottom:22px;
 }
 
 .live-box small{
     color:#a9c8d8;
-    font-size:15px;
+    font-size:12px;
 }
 
 .live-box h2{
     color:#43eaff;
-    margin-top:12px;
-    font-size:23px;
+    margin-top:10px;
+    font-size:19px;
 }
 
 .exam-box{
     background:linear-gradient(145deg,#102e46,#14263d);
     border:2px solid #35dafa;
-    border-radius:35px;
-    padding:35px 18px;
+    border-radius:25px;
+    padding:25px 12px;
     text-align:center;
     box-shadow:0 0 20px #00cfff22;
 }
 
 .exam-box h2{
     color:#4beaff;
-    font-size:25px;
+    font-size:22px;
 }
 
 .exam-box p{
     color:#b5d0df;
-    margin:28px 0 35px;
+    margin:22px 0 28px;
 }
 
 .countdown{
     display:grid;
     grid-template-columns:repeat(4,1fr);
-    gap:8px;
+    gap:6px;
 }
 
 .count{
     background:#071b2a;
     border:2px solid #28566e;
-    border-radius:18px;
-    padding:22px 3px;
+    border-radius:13px;
+    padding:18px 2px;
 }
 
 .count h1{
     color:#45eaff;
-    font-size:28px;
+    font-size:23px;
 }
 
 .count small{
     display:block;
     color:#a9c8d8;
-    margin-top:20px;
-    font-size:11px;
+    margin-top:12px;
+    font-size:9px;
 }
 
 .message{
     color:#65eac0;
-    margin-top:30px;
-    font-size:17px;
+    margin-top:25px;
+    font-size:15px;
 }
 
 .progress-title{
     color:#43eaff;
     text-align:center;
-    margin:55px 0 30px;
-    font-size:25px;
+    margin:40px 0 22px;
+    font-size:23px;
 }
 
 .stats{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:10px;
+    gap:8px;
 }
 
 .stat{
     background:#142e43;
     border:2px solid #28566e;
-    border-radius:23px;
+    border-radius:17px;
     text-align:center;
-    padding:30px 5px;
+    padding:20px 3px;
 }
 
 .stat h1{
     color:#45eaff;
-    font-size:29px;
+    font-size:25px;
 }
 
 .stat p{
     color:#a9c8d8;
-    font-size:13px;
-    margin-top:25px;
+    font-size:11px;
+    margin-top:12px;
 }
 
 .progress-bar{
-    height:18px;
+    height:13px;
     background:#294557;
     border-radius:20px;
-    margin-top:30px;
+    margin-top:20px;
     overflow:hidden;
 }
 
@@ -154,13 +155,175 @@ header p{
     height:100%;
     width:0%;
     background:#00d9b0;
+    transition:width .3s;
 }
 
 .subject-title{
     text-align:center;
     color:#43eaff;
-    font-size:26px;
-    margin:55px 0 30px;
+    font-size:23px;
+    margin:40px 0 22px;
+}
+
+/* SUBJECT GRID */
+
+.subject-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+.subject-card{
+    background:linear-gradient(155deg,#19384e,#0c2337);
+    border:1.5px solid #32647b;
+    border-radius:20px;
+    padding:14px 10px;
+    min-width:0;
+    box-shadow:0 5px 15px #0003;
+    display:flex;
+    flex-direction:column;
+}
+
+.subject-name{
+    color:#57eaff;
+    font-size:17px;
+    font-weight:800;
+    line-height:1.4;
+    min-height:46px;
+    display:flex;
+    align-items:flex-start;
+}
+
+.subject-subtitle{
+    color:#a9c8d8;
+    font-size:11px;
+    min-height:30px;
+    margin-top:4px;
+}
+
+.target-label{
+    color:#b7d0dd;
+    font-size:11px;
+    text-align:center;
+    margin-top:5px;
+}
+
+.timer{
+    color:#ffffff;
+    font-size:clamp(19px,5vw,25px);
+    font-weight:900;
+    text-align:center;
+    margin:17px 0;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+}
+
+.card-progress{
+    width:100%;
+    height:10px;
+    background:#294557;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.card-progress-fill{
+    height:100%;
+    width:0%;
+    background:#00d9b0;
+    border-radius:20px;
+    transition:width .3s;
+}
+
+.card-percent{
+    color:#65eac0;
+    text-align:center;
+    font-size:12px;
+    margin:10px 0 15px;
+}
+
+.timer-buttons{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:5px;
+}
+
+.timer-buttons button{
+    border:0;
+    border-radius:11px;
+    padding:12px 2px;
+    font-size:clamp(10px,2.8vw,13px);
+    font-weight:900;
+    cursor:pointer;
+    min-width:0;
+}
+
+.start-btn{
+    background:#00d6a5;
+    color:#003e32;
+}
+
+.pause-btn{
+    background:#ffc34f;
+    color:#533500;
+}
+
+.reset-btn{
+    background:#ff587b;
+    color:white;
+}
+
+.timer-buttons button:active{
+    transform:scale(.95);
+}
+
+.done-box{
+    background:#102e40;
+    border-radius:12px;
+    padding:12px 8px;
+    margin-top:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-height:65px;
+}
+
+.done-box input{
+    width:22px;
+    height:22px;
+    accent-color:#00d6a5;
+    flex-shrink:0;
+    cursor:pointer;
+}
+
+.done-box label{
+    color:#c7e2ed;
+    font-size:12px;
+    line-height:1.5;
+    cursor:pointer;
+}
+
+.done-box.completed{
+    border:1px solid #00d6a5;
+    background:#104439;
+}
+
+@media(max-width:340px){
+    .subject-grid{
+        gap:8px;
+    }
+
+    .subject-card{
+        padding:11px 7px;
+    }
+
+    .subject-name{
+        font-size:15px;
+    }
+
+    .timer-buttons button{
+        font-size:9px;
+        padding:11px 1px;
+    }
 }
 </style>
 </head>
@@ -240,7 +403,12 @@ header p{
 
 <h2 class="subject-title">📚 MY DAILY SUBJECTS</h2>
 
+<section class="subject-grid" id="subjectGrid"></section>
+
 <script>
+
+/* LIVE CLOCK */
+
 function updateClock(){
     const now=new Date();
 
@@ -254,6 +422,8 @@ function updateClock(){
         year:"numeric"
     });
 }
+
+/* EXAM COUNTDOWN */
 
 function updateCountdown(){
     const exam=new Date(2027,2,14,0,0,0);
@@ -277,11 +447,370 @@ function updateCountdown(){
     document.getElementById("seconds").textContent=seconds;
 }
 
+/* SUBJECT DATA */
+
+const subjects=[
+    {
+        name:"পদার্থবিজ্ঞান",
+        subtitle:"Physics",
+        duration:5400
+    },
+    {
+        name:"বাংলা ১ম ও ২য় পত্র",
+        subtitle:"দুই পত্র একসাথে",
+        duration:3600
+    },
+    {
+        name:"জীববিজ্ঞান",
+        subtitle:"Biology",
+        duration:5400
+    },
+    {
+        name:"রসায়ন",
+        subtitle:"Chemistry",
+        duration:5400
+    },
+    {
+        name:"English 1st & 2nd",
+        subtitle:"Both Papers Together",
+        duration:7200
+    },
+    {
+        name:"সাধারণ গণিত",
+        subtitle:"General Mathematics",
+        duration:5400
+    },
+    {
+        name:"আরবি ১ম ও ২য় পত্র",
+        subtitle:"দুই পত্র একসাথে",
+        duration:3600
+    },
+    {
+        name:"উচ্চতর গণিত",
+        subtitle:"Higher Mathematics",
+        duration:3600
+    },
+    {
+        name:"আকাইদ ফিকাহ",
+        subtitle:"সময় পরিবর্তনযোগ্য",
+        duration:3600
+    },
+    {
+        name:"হাদিস শরীফ",
+        subtitle:"সময় পরিবর্তনযোগ্য",
+        duration:3600
+    },
+    {
+        name:"কুরআন মাজিদ",
+        subtitle:"সময় পরিবর্তনযোগ্য",
+        duration:3600
+    }
+];
+
+/* DAILY COMPLETION STORAGE */
+
+const todayKey=new Date().toLocaleDateString("en-CA");
+
+let savedData={};
+
+try{
+    const saved=JSON.parse(
+        localStorage.getItem("dakhilDaily_"+todayKey)
+    );
+    savedData=saved || {};
+}catch(e){
+    savedData={};
+}
+
+/* CREATE SUBJECT CARDS */
+
+const grid=document.getElementById("subjectGrid");
+
+const timerStates=[];
+
+subjects.forEach((subject,index)=>{
+
+    const completed=!!savedData[index];
+
+    const card=document.createElement("div");
+    card.className="subject-card";
+
+    card.innerHTML=`
+        <div class="subject-name">
+            ${subject.name}
+        </div>
+
+        <div class="subject-subtitle">
+            ${subject.subtitle}
+        </div>
+
+        <div class="target-label">
+            আজকের লক্ষ্য
+        </div>
+
+        <div class="timer" id="timer${index}">
+            ${formatTime(subject.duration)}
+        </div>
+
+        <div class="card-progress">
+            <div class="card-progress-fill"
+                 id="fill${index}">
+            </div>
+        </div>
+
+        <div class="card-percent"
+             id="percent${index}">
+            0% Complete
+        </div>
+
+        <div class="timer-buttons">
+
+            <button class="start-btn"
+                onclick="startTimer(${index})">
+                START
+            </button>
+
+            <button class="pause-btn"
+                onclick="pauseTimer(${index})">
+                PAUSE
+            </button>
+
+            <button class="reset-btn"
+                onclick="resetTimer(${index})">
+                RESET
+            </button>
+
+        </div>
+
+        <div class="done-box ${completed?'completed':''}"
+             id="doneBox${index}">
+
+            <input type="checkbox"
+                id="check${index}"
+                ${completed?'checked':''}
+                onchange="toggleComplete(${index},this.checked)">
+
+            <label for="check${index}">
+                আজকের পড়া সম্পন্ন ✓
+            </label>
+
+        </div>
+    `;
+
+    grid.appendChild(card);
+
+    timerStates[index]={
+        remaining:subject.duration,
+        duration:subject.duration,
+        running:false,
+        lastTick:0
+    };
+
+});
+
+/* FORMAT TIME */
+
+function formatTime(seconds){
+
+    const h=Math.floor(seconds/3600);
+    const m=Math.floor((seconds%3600)/60);
+    const s=seconds%60;
+
+    return [
+        String(h).padStart(2,"0"),
+        String(m).padStart(2,"0"),
+        String(s).padStart(2,"0")
+    ].join(":");
+}
+
+/* UPDATE TIMER */
+
+function renderTimer(index){
+
+    const state=timerStates[index];
+
+    document.getElementById("timer"+index).textContent=
+        formatTime(state.remaining);
+
+    let progress=
+        (state.duration-state.remaining)/state.duration*100;
+
+    if(document.getElementById("check"+index).checked){
+        progress=100;
+    }
+
+    progress=Math.max(0,Math.min(100,progress));
+
+    document.getElementById("fill"+index).style.width=
+        progress+"%";
+
+    document.getElementById("percent"+index).textContent=
+        Math.round(progress)+"% Complete";
+}
+
+/* START */
+
+function startTimer(index){
+
+    const state=timerStates[index];
+
+    if(document.getElementById("check"+index).checked){
+        return;
+    }
+
+    if(state.remaining<=0){
+        return;
+    }
+
+    if(!state.running){
+        state.running=true;
+        state.lastTick=Date.now();
+    }
+}
+
+/* PAUSE */
+
+function pauseTimer(index){
+
+    timerStates[index].running=false;
+}
+
+/* RESET */
+
+function resetTimer(index){
+
+    const state=timerStates[index];
+
+    state.running=false;
+    state.remaining=state.duration;
+
+    document.getElementById("check"+index).checked=false;
+    document.getElementById("doneBox"+index)
+        .classList.remove("completed");
+
+    saveDailyData();
+    renderTimer(index);
+    updateProgress();
+}
+
+/* COMPLETE CHECKBOX */
+
+function toggleComplete(index,checked){
+
+    const state=timerStates[index];
+
+    state.running=false;
+
+    document.getElementById("doneBox"+index)
+        .classList.toggle("completed",checked);
+
+    if(checked){
+        state.remaining=0;
+    }else{
+        state.remaining=state.duration;
+    }
+
+    renderTimer(index);
+    saveDailyData();
+    updateProgress();
+}
+
+/* TIMER ENGINE */
+
+function timerLoop(){
+
+    const now=Date.now();
+
+    timerStates.forEach((state,index)=>{
+
+        if(!state.running)return;
+
+        const elapsed=(now-state.lastTick)/1000;
+        state.lastTick=now;
+
+        state.remaining=Math.max(
+            0,
+            state.remaining-elapsed
+        );
+
+        if(state.remaining<=0){
+
+            state.remaining=0;
+            state.running=false;
+
+            document.getElementById("check"+index).checked=true;
+
+            document.getElementById("doneBox"+index)
+                .classList.add("completed");
+
+            saveDailyData();
+            updateProgress();
+        }
+
+        renderTimer(index);
+
+    });
+}
+
+/* SAVE DAILY DATA */
+
+function saveDailyData(){
+
+    const data={};
+
+    subjects.forEach((subject,index)=>{
+
+        data[index]=document.getElementById("check"+index).checked;
+
+    });
+
+    localStorage.setItem(
+        "dakhilDaily_"+todayKey,
+        JSON.stringify(data)
+    );
+}
+
+/* UPDATE DASHBOARD PROGRESS */
+
+function updateProgress(){
+
+    const total=subjects.length;
+
+    let completed=0;
+
+    subjects.forEach((subject,index)=>{
+
+        if(document.getElementById("check"+index).checked){
+            completed++;
+        }
+
+    });
+
+    const percent=Math.round((completed/total)*100);
+
+    document.getElementById("total").textContent=total;
+    document.getElementById("completed").textContent=completed;
+    document.getElementById("percent").textContent=percent+"%";
+
+    document.getElementById("progressFill").style.width=
+        percent+"%";
+}
+
+/* INITIALIZE */
+
 updateClock();
 updateCountdown();
 
 setInterval(updateClock,1000);
 setInterval(updateCountdown,1000);
+setInterval(timerLoop,250);
+
+updateProgress();
+
+subjects.forEach((subject,index)=>{
+    renderTimer(index);
+});
+
 </script>
 
 </body>
