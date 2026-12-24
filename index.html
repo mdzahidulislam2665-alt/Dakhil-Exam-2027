@@ -4,8 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071321">
+<meta name="theme-color" content="#080d1b">
+<meta name="description" content="Smart Dakhil Exam Study Planner">
+
 <title>Dakhil Exam-2027</title>
+
+<!-- PWA SETTINGS -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 
 <style>
 *{
@@ -165,8 +172,6 @@ header p{
     margin:40px 0 22px;
 }
 
-/* SUBJECT GRID */
-
 .subject-grid{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -307,6 +312,13 @@ header p{
     background:#104439;
 }
 
+footer{
+    text-align:center;
+    color:#8caebe;
+    font-size:11px;
+    padding:35px 0 15px;
+}
+
 @media(max-width:340px){
     .subject-grid{
         gap:8px;
@@ -405,6 +417,11 @@ header p{
 
 <section class="subject-grid" id="subjectGrid"></section>
 
+<footer>
+    DAKHIL EXAM-2027<br>
+    MY PERSONAL STUDY MANAGEMENT
+</footer>
+
 <script>
 
 /* LIVE CLOCK */
@@ -426,8 +443,10 @@ function updateClock(){
 /* EXAM COUNTDOWN */
 
 function updateCountdown(){
+
     const exam=new Date(2027,2,14,0,0,0);
     const now=new Date();
+
     let diff=exam-now;
 
     if(diff<=0){
@@ -507,17 +526,25 @@ const subjects=[
     }
 ];
 
-/* DAILY COMPLETION STORAGE */
+/* DAILY STORAGE */
 
-const todayKey=new Date().toLocaleDateString("en-CA");
+function getTodayKey(){
+    const d=new Date();
+    return [
+        d.getFullYear(),
+        String(d.getMonth()+1).padStart(2,"0"),
+        String(d.getDate()).padStart(2,"0")
+    ].join("-");
+}
+
+const todayKey=getTodayKey();
 
 let savedData={};
 
 try{
-    const saved=JSON.parse(
+    savedData=JSON.parse(
         localStorage.getItem("dakhilDaily_"+todayKey)
-    );
-    savedData=saved || {};
+    ) || {};
 }catch(e){
     savedData={};
 }
@@ -525,7 +552,6 @@ try{
 /* CREATE SUBJECT CARDS */
 
 const grid=document.getElementById("subjectGrid");
-
 const timerStates=[];
 
 subjects.forEach((subject,index)=>{
@@ -536,55 +562,39 @@ subjects.forEach((subject,index)=>{
     card.className="subject-card";
 
     card.innerHTML=`
-        <div class="subject-name">
-            ${subject.name}
-        </div>
+        <div class="subject-name">${subject.name}</div>
 
-        <div class="subject-subtitle">
-            ${subject.subtitle}
-        </div>
+        <div class="subject-subtitle">${subject.subtitle}</div>
 
-        <div class="target-label">
-            আজকের লক্ষ্য
-        </div>
+        <div class="target-label">আজকের লক্ষ্য</div>
 
         <div class="timer" id="timer${index}">
             ${formatTime(subject.duration)}
         </div>
 
         <div class="card-progress">
-            <div class="card-progress-fill"
-                 id="fill${index}">
-            </div>
+            <div class="card-progress-fill" id="fill${index}"></div>
         </div>
 
-        <div class="card-percent"
-             id="percent${index}">
+        <div class="card-percent" id="percent${index}">
             0% Complete
         </div>
 
         <div class="timer-buttons">
-
-            <button class="start-btn"
-                onclick="startTimer(${index})">
+            <button class="start-btn" onclick="startTimer(${index})">
                 START
             </button>
 
-            <button class="pause-btn"
-                onclick="pauseTimer(${index})">
+            <button class="pause-btn" onclick="pauseTimer(${index})">
                 PAUSE
             </button>
 
-            <button class="reset-btn"
-                onclick="resetTimer(${index})">
+            <button class="reset-btn" onclick="resetTimer(${index})">
                 RESET
             </button>
-
         </div>
 
-        <div class="done-box ${completed?'completed':''}"
-             id="doneBox${index}">
-
+        <div class="done-box ${completed?'completed':''}" id="doneBox${index}">
             <input type="checkbox"
                 id="check${index}"
                 ${completed?'checked':''}
@@ -593,24 +603,24 @@ subjects.forEach((subject,index)=>{
             <label for="check${index}">
                 আজকের পড়া সম্পন্ন ✓
             </label>
-
         </div>
     `;
 
     grid.appendChild(card);
 
     timerStates[index]={
-        remaining:subject.duration,
+        remaining:completed?0:subject.duration,
         duration:subject.duration,
         running:false,
         lastTick:0
     };
-
 });
 
 /* FORMAT TIME */
 
 function formatTime(seconds){
+
+    seconds=Math.ceil(seconds);
 
     const h=Math.floor(seconds/3600);
     const m=Math.floor((seconds%3600)/60);
@@ -623,7 +633,7 @@ function formatTime(seconds){
     ].join(":");
 }
 
-/* UPDATE TIMER */
+/* RENDER TIMER */
 
 function renderTimer(index){
 
@@ -648,19 +658,14 @@ function renderTimer(index){
         Math.round(progress)+"% Complete";
 }
 
-/* START */
+/* START TIMER */
 
 function startTimer(index){
 
     const state=timerStates[index];
 
-    if(document.getElementById("check"+index).checked){
-        return;
-    }
-
-    if(state.remaining<=0){
-        return;
-    }
+    if(document.getElementById("check"+index).checked)return;
+    if(state.remaining<=0)return;
 
     if(!state.running){
         state.running=true;
@@ -668,14 +673,13 @@ function startTimer(index){
     }
 }
 
-/* PAUSE */
+/* PAUSE TIMER */
 
 function pauseTimer(index){
-
     timerStates[index].running=false;
 }
 
-/* RESET */
+/* RESET TIMER */
 
 function resetTimer(index){
 
@@ -685,6 +689,7 @@ function resetTimer(index){
     state.remaining=state.duration;
 
     document.getElementById("check"+index).checked=false;
+
     document.getElementById("doneBox"+index)
         .classList.remove("completed");
 
@@ -693,7 +698,7 @@ function resetTimer(index){
     updateProgress();
 }
 
-/* COMPLETE CHECKBOX */
+/* COMPLETE SUBJECT */
 
 function toggleComplete(index,checked){
 
@@ -748,7 +753,6 @@ function timerLoop(){
         }
 
         renderTimer(index);
-
     });
 }
 
@@ -759,23 +763,24 @@ function saveDailyData(){
     const data={};
 
     subjects.forEach((subject,index)=>{
-
         data[index]=document.getElementById("check"+index).checked;
-
     });
 
-    localStorage.setItem(
-        "dakhilDaily_"+todayKey,
-        JSON.stringify(data)
-    );
+    try{
+        localStorage.setItem(
+            "dakhilDaily_"+getTodayKey(),
+            JSON.stringify(data)
+        );
+    }catch(e){
+        console.error("Storage Error:",e);
+    }
 }
 
-/* UPDATE DASHBOARD PROGRESS */
+/* UPDATE PROGRESS */
 
 function updateProgress(){
 
     const total=subjects.length;
-
     let completed=0;
 
     subjects.forEach((subject,index)=>{
@@ -783,7 +788,6 @@ function updateProgress(){
         if(document.getElementById("check"+index).checked){
             completed++;
         }
-
     });
 
     const percent=Math.round((completed/total)*100);
@@ -810,6 +814,33 @@ updateProgress();
 subjects.forEach((subject,index)=>{
     renderTimer(index);
 });
+
+/* PWA SERVICE WORKER REGISTRATION */
+
+if("serviceWorker" in navigator){
+
+    window.addEventListener("load",function(){
+
+        navigator.serviceWorker.register("./sw.js")
+        .then(function(registration){
+
+            console.log(
+                "PWA Service Worker Registered:",
+                registration.scope
+            );
+
+        })
+        .catch(function(error){
+
+            console.error(
+                "PWA Registration Failed:",
+                error
+            );
+
+        });
+
+    });
+}
 
 </script>
 
