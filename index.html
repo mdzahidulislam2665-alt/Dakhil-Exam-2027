@@ -15,16 +15,81 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
+html{min-height:100%;background:#050D1C}
+
 body{
-background:
-radial-gradient(circle at top left,#102C50 0%,transparent 35%),
-linear-gradient(145deg,#050D1C,#0B1E38,#061426);
+min-height:100vh;
+background:#050D1C;
 color:#F1F8FF;
 font-family:Arial,sans-serif;
 padding:18px 12px;
+overflow-x:hidden;
+position:relative;
+isolation:isolate;
 }
 
-/* ===== FUTURISTIC 3D HEADER ===== */
+/* ===== PREMIUM ANIMATED BACKGROUND ===== */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-2;
+pointer-events:none;
+background:
+radial-gradient(ellipse at 10% 12%,#1458A855 0%,transparent 35%),
+radial-gradient(ellipse at 90% 28%,#8427B955 0%,transparent 34%),
+radial-gradient(ellipse at 48% 75%,#007F9F40 0%,transparent 38%),
+radial-gradient(ellipse at 15% 95%,#4B36A044 0%,transparent 35%),
+linear-gradient(145deg,#030914,#09182D 45%,#080E21 75%,#031321);
+background-size:160% 160%;
+animation:bgShift 18s ease-in-out infinite alternate;
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:-20%;
+z-index:-1;
+pointer-events:none;
+background:
+radial-gradient(circle at 15% 20%,#1A9DFF30 0%,transparent 12%),
+radial-gradient(circle at 82% 15%,#B45BFF28 0%,transparent 13%),
+radial-gradient(circle at 75% 60%,#00E5C020 0%,transparent 14%),
+radial-gradient(circle at 25% 80%,#FF48B520 0%,transparent 12%),
+radial-gradient(circle at 50% 45%,#397CFF12 0%,transparent 20%);
+filter:blur(25px);
+animation:orbFloat 16s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift{
+0%{background-position:0% 0%}
+50%{background-position:100% 50%}
+100%{background-position:30% 100%}
+}
+
+@keyframes orbFloat{
+0%{transform:translate3d(-2%,0,0) scale(.95)}
+50%{transform:translate3d(2%,-2%,0) scale(1.08)}
+100%{transform:translate3d(-1%,3%,0) scale(1)}
+}
+
+/* Subtle background grid */
+
+.background-grid{
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+opacity:.12;
+background-image:
+linear-gradient(#70CFFF18 1px,transparent 1px),
+linear-gradient(90deg,#70CFFF18 1px,transparent 1px);
+background-size:38px 38px;
+mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+/* ===== HEADER ===== */
 
 header{
 position:relative;
@@ -38,8 +103,7 @@ background:
 radial-gradient(ellipse at 50% 0%,#087ACB70,transparent 60%),
 linear-gradient(145deg,#102F55,#07172D 55%,#03101F);
 border:1px solid #258FEA80;
-box-shadow:
-0 12px 35px #007BFF25,
+box-shadow:0 12px 35px #007BFF25,
 inset 0 1px 1px #FFFFFF25,
 inset 0 -15px 35px #008CFF15;
 }
@@ -47,14 +111,12 @@ inset 0 -15px 35px #008CFF15;
 header::before{
 content:"";
 position:absolute;
-width:230px;
-height:230px;
+width:230px;height:230px;
 border-radius:50%;
 background:#008CFF;
 filter:blur(85px);
 opacity:.22;
-top:-130px;
-left:50%;
+top:-130px;left:50%;
 transform:translateX(-50%);
 animation:blueGlow 5s ease-in-out infinite alternate;
 z-index:-1;
@@ -64,12 +126,7 @@ header::after{
 content:"";
 position:absolute;
 inset:0;
-background:linear-gradient(
-120deg,
-transparent 35%,
-#36CFFF12 50%,
-transparent 65%
-);
+background:linear-gradient(120deg,transparent 35%,#36CFFF12 50%,transparent 65%);
 background-size:200% 100%;
 animation:lightSweep 7s linear infinite;
 pointer-events:none;
@@ -77,14 +134,8 @@ z-index:-1;
 }
 
 @keyframes blueGlow{
-from{
-opacity:.15;
-transform:translateX(-50%) scale(.8);
-}
-to{
-opacity:.4;
-transform:translateX(-50%) scale(1.3);
-}
+from{opacity:.15;transform:translateX(-50%) scale(.8)}
+to{opacity:.4;transform:translateX(-50%) scale(1.3)}
 }
 
 @keyframes lightSweep{
@@ -111,9 +162,7 @@ color:#70E4FF;
 font-size:clamp(23px,6vw,31px);
 font-weight:900;
 letter-spacing:1.5px;
-text-shadow:
-0 0 10px #00BFFF,
-0 0 25px #008CFF80;
+text-shadow:0 0 10px #00BFFF,0 0 25px #008CFF80;
 position:relative;
 }
 
@@ -129,7 +178,10 @@ position:relative;
 /* ===== LIVE TIME ===== */
 
 .live-box{
-background:linear-gradient(135deg,#102C50,#0B2342,#123D65);
+background:
+linear-gradient(135deg,#102C50E8,#0B2342E8,#123D65E8);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
 border:1px solid #399BFF;
 border-radius:22px;
 padding:22px 15px;
@@ -156,7 +208,9 @@ font-size:clamp(16px,4.5vw,21px);
 /* ===== EXAM COUNTDOWN ===== */
 
 .exam-box{
-background:linear-gradient(145deg,#34234D,#251A42,#43265D);
+background:linear-gradient(145deg,#34234DEB,#251A42EB,#43265DEB);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
 border:1.5px solid #B78AFF;
 border-radius:25px;
 padding:26px 12px;
@@ -186,6 +240,7 @@ background:linear-gradient(145deg,#241936,#37234D);
 border:1px solid #A77AE0;
 border-radius:14px;
 padding:17px 2px;
+box-shadow:inset 0 1px 8px #FFFFFF10,0 4px 12px #0003;
 }
 
 .count h1{
@@ -223,11 +278,13 @@ gap:8px;
 }
 
 .stat{
-background:linear-gradient(145deg,#123F36,#0D302B,#185244);
+background:linear-gradient(145deg,#123F36ED,#0D302BED,#185244ED);
+backdrop-filter:blur(10px);
 border:1px solid #4EE0A5;
 border-radius:17px;
 text-align:center;
 padding:20px 3px;
+box-shadow:0 5px 18px #0003;
 }
 
 .stat h1{
@@ -264,6 +321,7 @@ text-align:center;
 color:#43DFFF;
 font-size:23px;
 margin:40px 0 22px;
+text-shadow:0 0 16px #00CFFF50;
 }
 
 .subject-grid{
@@ -280,41 +338,45 @@ box-shadow:0 6px 18px #0005;
 display:flex;
 flex-direction:column;
 border:2px solid transparent;
-transition:transform .2s;
+transition:transform .2s,box-shadow .2s;
 }
 
-.subject-card:active{
-transform:scale(.98);
-}
+.subject-card:active{transform:scale(.98)}
 
 .subject-card:nth-child(6n+1){
 background:linear-gradient(150deg,#EAF7FF,#CDEAFF);
 border-color:#73BFFF;
+box-shadow:0 5px 18px #46B5FF20;
 }
 
 .subject-card:nth-child(6n+2){
 background:linear-gradient(150deg,#EDFFF4,#CBF5DA);
 border-color:#72D9A0;
+box-shadow:0 5px 18px #42DA8A20;
 }
 
 .subject-card:nth-child(6n+3){
 background:linear-gradient(150deg,#F6EDFF,#E5D3FF);
 border-color:#BD91F0;
+box-shadow:0 5px 18px #A46AFF20;
 }
 
 .subject-card:nth-child(6n+4){
 background:linear-gradient(150deg,#FFF3E8,#FFDCC7);
 border-color:#F3AA79;
+box-shadow:0 5px 18px #FF9B5520;
 }
 
 .subject-card:nth-child(6n+5){
 background:linear-gradient(150deg,#FFF0F5,#FFD9E6);
 border-color:#F29AB8;
+box-shadow:0 5px 18px #FF75AB20;
 }
 
 .subject-card:nth-child(6n+6){
 background:linear-gradient(150deg,#FFFBE9,#FFF0BD);
 border-color:#E6CA70;
+box-shadow:0 5px 18px #E8C34D20;
 }
 
 .subject-name{
@@ -390,6 +452,12 @@ padding:12px 2px;
 font-size:clamp(10px,2.8vw,13px);
 font-weight:900;
 cursor:pointer;
+transition:filter .2s,transform .2s;
+}
+
+.timer-buttons button:active{
+transform:scale(.94);
+filter:brightness(.9);
 }
 
 .start-btn{
@@ -461,12 +529,22 @@ font-size:9px;
 padding:11px 1px;
 }
 }
+
+/* Reduce animation for accessibility */
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+scroll-behavior:auto!important;
+}
+}
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
+<div class="background-grid"></div>
 
 <header>
 <div class="header-tag">✦ PERSONAL STUDY DASHBOARD ✦</div>
@@ -474,21 +552,16 @@ padding:11px 1px;
 <p>YOUR JOURNEY TO SUCCESS STARTS HERE</p>
 </header>
 
-<!-- LIVE TIME -->
-
 <section class="live-box">
 <div>
 <small>◉ LIVE TIME</small>
 <h2 id="clock">00:00:00</h2>
 </div>
-
 <div style="text-align:right">
 <small>▣ TODAY'S DATE</small>
 <h2 id="today">Loading...</h2>
 </div>
 </section>
-
-<!-- COUNTDOWN -->
 
 <section class="exam-box">
 <h2>🎓 MY EXAM COUNTDOWN</h2>
@@ -499,17 +572,14 @@ padding:11px 1px;
 <h1 id="days">0</h1>
 <small>DAYS</small>
 </div>
-
 <div class="count">
 <h1 id="hours">0</h1>
 <small>HOURS</small>
 </div>
-
 <div class="count">
 <h1 id="minutes">0</h1>
 <small>MINUTES</small>
 </div>
-
 <div class="count">
 <h1 id="seconds">0</h1>
 <small>SECONDS</small>
@@ -521,8 +591,6 @@ YOUR DREAM • YOUR DESTINATION
 </div>
 </section>
 
-<!-- PERFORMANCE -->
-
 <h2 class="progress-title">📊 TODAY'S PERFORMANCE</h2>
 
 <section class="stats">
@@ -530,12 +598,10 @@ YOUR DREAM • YOUR DESTINATION
 <h1 id="total">11</h1>
 <p>Total Subjects</p>
 </div>
-
 <div class="stat">
 <h1 id="completed">0</h1>
 <p>Completed</p>
 </div>
-
 <div class="stat">
 <h1 id="percent">0%</h1>
 <p>Progress</p>
@@ -546,13 +612,8 @@ YOUR DREAM • YOUR DESTINATION
 <div id="progressFill"></div>
 </div>
 
-<!-- SUBJECTS -->
-
 <h2 class="subject-title">📚 MY DAILY SUBJECTS</h2>
-
 <section class="subject-grid" id="subjectGrid"></section>
-
-<!-- FOOTER -->
 
 <footer>
 DAKHIL EXAM-2027<br>
@@ -562,7 +623,7 @@ MY PERSONAL STUDY MANAGEMENT<br>
 
 <script>
 
-/* LIVE CLOCK */
+/* ===== LIVE CLOCK ===== */
 
 function updateClock(){
 const now=new Date();
@@ -578,7 +639,7 @@ year:"numeric"
 });
 }
 
-/* EXAM COUNTDOWN */
+/* ===== EXAM COUNTDOWN ===== */
 
 function updateCountdown(){
 
@@ -606,7 +667,7 @@ document.getElementById("seconds").textContent=
 Math.floor(diff%60000/1000);
 }
 
-/* SUBJECTS */
+/* ===== SUBJECTS ===== */
 
 const subjects=[
 {name:"পদার্থবিজ্ঞান",subtitle:"Physics",duration:5400},
@@ -622,12 +683,10 @@ const subjects=[
 {name:"কুরআন মাজিদ",subtitle:"সময় পরিবর্তনযোগ্য",duration:3600}
 ];
 
-/* DAILY STORAGE */
+/* ===== DAILY STORAGE ===== */
 
 function getTodayKey(){
-
 const d=new Date();
-
 return [
 d.getFullYear(),
 String(d.getMonth()+1).padStart(2,"0"),
@@ -648,10 +707,9 @@ savedData={};
 const grid=document.getElementById("subjectGrid");
 const timerStates=[];
 
-/* FORMAT TIMER */
+/* ===== FORMAT TIMER ===== */
 
 function formatTime(seconds){
-
 seconds=Math.ceil(seconds);
 
 const h=Math.floor(seconds/3600);
@@ -663,7 +721,7 @@ String(v).padStart(2,"0")
 ).join(":");
 }
 
-/* CREATE SUBJECT CARDS */
+/* ===== CREATE SUBJECT CARDS ===== */
 
 subjects.forEach((subject,index)=>{
 
@@ -675,9 +733,7 @@ card.className="subject-card";
 card.innerHTML=`
 
 <div class="subject-name">${subject.name}</div>
-
 <div class="subject-subtitle">${subject.subtitle}</div>
-
 <div class="target-label">আজকের লক্ষ্য</div>
 
 <div class="timer" id="timer${index}">
@@ -693,36 +749,17 @@ ${completed?100:0}% Complete
 </div>
 
 <div class="timer-buttons">
-
-<button class="start-btn"
-onclick="startTimer(${index})">
-START
-</button>
-
-<button class="pause-btn"
-onclick="pauseTimer(${index})">
-PAUSE
-</button>
-
-<button class="reset-btn"
-onclick="resetTimer(${index})">
-RESET
-</button>
-
+<button class="start-btn" onclick="startTimer(${index})">START</button>
+<button class="pause-btn" onclick="pauseTimer(${index})">PAUSE</button>
+<button class="reset-btn" onclick="resetTimer(${index})">RESET</button>
 </div>
 
-<div class="done-box ${completed?'completed':''}"
-id="doneBox${index}">
-
+<div class="done-box ${completed?'completed':''}" id="doneBox${index}">
 <input type="checkbox"
 id="check${index}"
 ${completed?'checked':''}
 onchange="toggleComplete(${index},this.checked)">
-
-<label for="check${index}">
-আজকের পড়া সম্পন্ন ✓
-</label>
-
+<label for="check${index}">আজকের পড়া সম্পন্ন ✓</label>
 </div>
 `;
 
@@ -737,7 +774,7 @@ lastTick:0
 
 });
 
-/* RENDER TIMER */
+/* ===== RENDER TIMER ===== */
 
 function renderTimer(index){
 
@@ -762,7 +799,7 @@ document.getElementById("percent"+index).textContent=
 Math.round(progress)+"% Complete";
 }
 
-/* START */
+/* ===== START ===== */
 
 function startTimer(index){
 
@@ -779,13 +816,13 @@ state.lastTick=Date.now();
 }
 }
 
-/* PAUSE */
+/* ===== PAUSE ===== */
 
 function pauseTimer(index){
 timerStates[index].running=false;
 }
 
-/* RESET */
+/* ===== RESET ===== */
 
 function resetTimer(index){
 
@@ -804,14 +841,13 @@ renderTimer(index);
 updateProgress();
 }
 
-/* COMPLETE */
+/* ===== COMPLETE ===== */
 
 function toggleComplete(index,checked){
 
 const state=timerStates[index];
 
 state.running=false;
-
 document.getElementById("doneBox"+index)
 .classList.toggle("completed",checked);
 
@@ -822,7 +858,7 @@ saveDailyData();
 updateProgress();
 }
 
-/* TIMER LOOP */
+/* ===== TIMER LOOP ===== */
 
 function timerLoop(){
 
@@ -833,13 +869,9 @@ timerStates.forEach((state,index)=>{
 if(!state.running)return;
 
 const elapsed=(now-state.lastTick)/1000;
-
 state.lastTick=now;
 
-state.remaining=Math.max(
-0,
-state.remaining-elapsed
-);
+state.remaining=Math.max(0,state.remaining-elapsed);
 
 if(state.remaining<=0){
 
@@ -860,62 +892,45 @@ renderTimer(index);
 });
 }
 
-/* SAVE DAILY DATA */
+/* ===== SAVE DAILY DATA ===== */
 
 function saveDailyData(){
 
 const data={};
 
 subjects.forEach((subject,index)=>{
-
 data[index]=document.getElementById("check"+index).checked;
-
 });
 
 try{
-
-localStorage.setItem(
-STORAGE_KEY,
-JSON.stringify(data)
-);
-
+localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }catch(e){
-
 console.error("Storage Error:",e);
-
 }
 }
 
-/* UPDATE PROGRESS */
+/* ===== UPDATE PROGRESS ===== */
 
 function updateProgress(){
 
 const total=subjects.length;
-
 let completed=0;
 
 subjects.forEach((subject,index)=>{
-
 if(document.getElementById("check"+index).checked){
 completed++;
 }
-
 });
 
 const percent=Math.round(completed/total*100);
 
 document.getElementById("total").textContent=total;
-
 document.getElementById("completed").textContent=completed;
-
-document.getElementById("percent").textContent=
-percent+"%";
-
-document.getElementById("progressFill").style.width=
-percent+"%";
+document.getElementById("percent").textContent=percent+"%";
+document.getElementById("progressFill").style.width=percent+"%";
 }
 
-/* INITIALIZE */
+/* ===== INITIALIZE ===== */
 
 updateClock();
 updateCountdown();
@@ -929,9 +944,7 @@ subjects.forEach((subject,index)=>{
 renderTimer(index);
 });
 
-/* =================================
-   AUTO UPDATE SYSTEM
-================================= */
+/* ===== AUTO UPDATE SYSTEM ===== */
 
 if("serviceWorker" in navigator){
 
@@ -940,12 +953,9 @@ let refreshing=false;
 navigator.serviceWorker.addEventListener(
 "controllerchange",
 ()=>{
-
 if(refreshing)return;
-
 refreshing=true;
 window.location.reload();
-
 });
 
 window.addEventListener("load",async()=>{
@@ -961,17 +971,14 @@ await navigator.serviceWorker.register(
 await registration.update();
 
 setInterval(()=>{
-
 registration.update().catch(error=>{
 console.log("Update Check Error:",error);
 });
-
 },60000);
 
 registration.addEventListener("updatefound",()=>{
 
 const newWorker=registration.installing;
-
 if(!newWorker)return;
 
 newWorker.addEventListener("statechange",()=>{
@@ -980,23 +987,17 @@ if(
 newWorker.state==="installed"&&
 navigator.serviceWorker.controller
 ){
-
 console.log("New Version Installed!");
-
 }
 
 });
 
 });
 
-console.log(
-"DAKHIL EXAM-2027 AUTO UPDATE ACTIVE"
-);
+console.log("DAKHIL EXAM-2027 AUTO UPDATE ACTIVE");
 
 }catch(error){
-
 console.error("Service Worker Error:",error);
-
 }
 
 });
