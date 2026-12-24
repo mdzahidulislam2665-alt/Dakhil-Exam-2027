@@ -32,7 +32,7 @@ body{
 
 header{
     text-align:center;
-    padding:35px 10px 35px;
+    padding:35px 10px;
     position:relative;
 }
 
@@ -63,7 +63,7 @@ header p{
     letter-spacing:2px;
 }
 
-/* LIVE TIME - BLUE */
+/* LIVE TIME */
 
 .live-box{
     background:linear-gradient(135deg,#102C50,#0B2342,#123D65);
@@ -105,7 +105,7 @@ header p{
     text-shadow:0 0 14px #399BFF80;
 }
 
-/* COUNTDOWN - PURPLE */
+/* EXAM COUNTDOWN */
 
 .exam-box{
     background:linear-gradient(145deg,#34234D,#251A42,#43265D);
@@ -176,7 +176,7 @@ header p{
     font-weight:bold;
 }
 
-/* PROGRESS TITLE */
+/* PROGRESS */
 
 .progress-title{
     color:#67E8B6;
@@ -185,8 +185,6 @@ header p{
     font-size:22px;
     text-shadow:0 0 12px #4EE0A550;
 }
-
-/* PROGRESS CARDS - GREEN */
 
 .stats{
     display:grid;
@@ -216,8 +214,6 @@ header p{
     margin-top:11px;
 }
 
-/* PROGRESS BAR */
-
 .progress-bar{
     height:13px;
     background:#12352F;
@@ -235,7 +231,7 @@ header p{
     box-shadow:0 0 15px #4EE0A5;
 }
 
-/* SUBJECT SECTION */
+/* SUBJECTS */
 
 .subject-title{
     text-align:center;
@@ -250,8 +246,6 @@ header p{
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:12px;
 }
-
-/* SUBJECT BOXES */
 
 .subject-card{
     border-radius:20px;
@@ -268,42 +262,32 @@ header p{
     transform:scale(.98);
 }
 
-/* SKY BLUE */
+/* SUBJECT COLORS */
 
 .subject-card:nth-child(6n+1){
     background:linear-gradient(150deg,#EAF7FF,#CDEAFF);
     border-color:#73BFFF;
 }
 
-/* MINT GREEN */
-
 .subject-card:nth-child(6n+2){
     background:linear-gradient(150deg,#EDFFF4,#CBF5DA);
     border-color:#72D9A0;
 }
-
-/* LAVENDER */
 
 .subject-card:nth-child(6n+3){
     background:linear-gradient(150deg,#F6EDFF,#E5D3FF);
     border-color:#BD91F0;
 }
 
-/* PEACH */
-
 .subject-card:nth-child(6n+4){
     background:linear-gradient(150deg,#FFF3E8,#FFDCC7);
     border-color:#F3AA79;
 }
 
-/* LIGHT PINK */
-
 .subject-card:nth-child(6n+5){
     background:linear-gradient(150deg,#FFF0F5,#FFD9E6);
     border-color:#F29AB8;
 }
-
-/* CREAM */
 
 .subject-card:nth-child(6n+6){
     background:linear-gradient(150deg,#FFFBE9,#FFF0BD);
@@ -368,7 +352,7 @@ header p{
     font-weight:700;
 }
 
-/* BUTTONS */
+/* TIMER BUTTONS */
 
 .timer-buttons{
     display:grid;
@@ -449,8 +433,6 @@ footer{
     line-height:2;
     letter-spacing:1px;
 }
-
-/* SMALL SCREEN */
 
 @media(max-width:340px){
     .subject-grid{gap:8px;}
@@ -568,77 +550,74 @@ MY PERSONAL STUDY MANAGEMENT<br>
 
 function updateClock(){
 
-const now=new Date();
+    const now = new Date();
 
-document.getElementById("clock").textContent=
-now.toLocaleTimeString("en-GB");
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-GB");
 
-document.getElementById("today").textContent=
-now.toLocaleDateString("en-GB",{
-day:"2-digit",
-month:"short",
-year:"numeric"
-});
-
+    document.getElementById("today").textContent =
+        now.toLocaleDateString("en-GB",{
+            day:"2-digit",
+            month:"short",
+            year:"numeric"
+        });
 }
 
 /* COUNTDOWN */
 
 function updateCountdown(){
 
-const exam=new Date(2027,2,14,0,0,0);
-const now=new Date();
+    const exam = new Date(2027,2,14,0,0,0);
+    const now = new Date();
 
-let diff=exam-now;
+    let diff = exam - now;
 
-if(diff<=0){
+    if(diff <= 0){
 
-document.getElementById("message").textContent=
-"পরীক্ষার দিন এসে গেছে!";
+        document.getElementById("message").textContent =
+            "পরীক্ষার দিন এসে গেছে!";
 
-diff=0;
+        diff = 0;
+    }
 
-}
+    document.getElementById("days").textContent =
+        Math.floor(diff/86400000);
 
-document.getElementById("days").textContent=
-Math.floor(diff/86400000);
+    document.getElementById("hours").textContent =
+        Math.floor(diff%86400000/3600000);
 
-document.getElementById("hours").textContent=
-Math.floor(diff%86400000/3600000);
+    document.getElementById("minutes").textContent =
+        Math.floor(diff%3600000/60000);
 
-document.getElementById("minutes").textContent=
-Math.floor(diff%3600000/60000);
-
-document.getElementById("seconds").textContent=
-Math.floor(diff%60000/1000);
-
+    document.getElementById("seconds").textContent =
+        Math.floor(diff%60000/1000);
 }
 
 /* SUBJECT LIST */
 
-const subjects=[
+const subjects = [
 
-{name:"পদার্থবিজ্ঞান",subtitle:"Physics",duration:5400},
+    {name:"পদার্থবিজ্ঞান",subtitle:"Physics",duration:5400},
 
-{name:"বাংলা ১ম ও ২য় পত্র",subtitle:"দুই পত্র একসাথে",duration:3600},
+    {name:"বাংলা ১ম ও ২য় পত্র",subtitle:"দুই পত্র একসাথে",duration:3600},
 
-{name:"জীববিজ্ঞান",subtitle:"Biology",duration:5400},
+    {name:"জীববিজ্ঞান",subtitle:"Biology",duration:5400},
 
-{name:"রসায়ন",subtitle:"Chemistry",duration:5400},
+    {name:"রসায়ন",subtitle:"Chemistry",duration:5400},
 
-{name:"English 1st & 2nd",subtitle:"Both Papers Together",duration:7200},
+    {name:"English 1st & 2nd",subtitle:"Both Papers Together",duration:7200},
 
-{name:"সাধারণ গণিত",subtitle:"General Mathematics",duration:5400},
+    {name:"সাধারণ গণিত",subtitle:"General Mathematics",duration:5400},
 
-{name:"আরবি ১ম ও ২য় পত্র",subtitle:"দুই পত্র একসাথে",duration:3600},
+    {name:"আরবি ১ম ও ২য় পত্র",subtitle:"দুই পত্র একসাথে",duration:3600},
 
-{name:"উচ্চতর গণিত",subtitle:"Higher Mathematics",duration:3600},
+    {name:"উচ্চতর গণিত",subtitle:"Higher Mathematics",duration:3600},
 
-{name:"আকাইদ ফিকাহ",subtitle:"সময় পরিবর্তনযোগ্য",duration:3600},
+    {name:"আকাইদ ফিকাহ",subtitle:"সময় পরিবর্তনযোগ্য",duration:3600},
 
-{name:"হাদিস শরীফ",subtitle:"সময় পরিবর্তনযোগ্য",duration:3600},
+    {name:"হাদিস শরীফ",subtitle:"সময় পরিবর্তনযোগ্য",duration:3600},
 
-{name:"কুরআন মাজিদ",subtitle:"সময় পরিবর্তনযোগ্য",duration:3600}
+    {name:"কুরআন মাজিদ",subtitle:"সময় পরিবর্তনযোগ্য",duration:3600}
 
 ];
 
@@ -646,131 +625,129 @@ const subjects=[
 
 function getTodayKey(){
 
-const d=new Date();
+    const d = new Date();
 
-return [
-d.getFullYear(),
-String(d.getMonth()+1).padStart(2,"0"),
-String(d.getDate()).padStart(2,"0")
-].join("-");
-
+    return [
+        d.getFullYear(),
+        String(d.getMonth()+1).padStart(2,"0"),
+        String(d.getDate()).padStart(2,"0")
+    ].join("-");
 }
 
-let savedData={};
+let savedData = {};
 
 try{
 
-savedData=JSON.parse(
-localStorage.getItem("dakhilDaily_"+getTodayKey())
-)||{};
+    savedData = JSON.parse(
+        localStorage.getItem("dakhilDaily_"+getTodayKey())
+    ) || {};
 
 }catch(e){
 
-savedData={};
+    savedData = {};
 
 }
 
-const grid=document.getElementById("subjectGrid");
-const timerStates=[];
+const grid = document.getElementById("subjectGrid");
+const timerStates = [];
 
 /* FORMAT TIMER */
 
 function formatTime(seconds){
 
-seconds=Math.ceil(seconds);
+    seconds = Math.ceil(seconds);
 
-const h=Math.floor(seconds/3600);
-const m=Math.floor((seconds%3600)/60);
-const s=seconds%60;
+    const h = Math.floor(seconds/3600);
+    const m = Math.floor((seconds%3600)/60);
+    const s = seconds%60;
 
-return [h,m,s].map(v=>
-String(v).padStart(2,"0")
-).join(":");
-
+    return [h,m,s].map(v =>
+        String(v).padStart(2,"0")
+    ).join(":");
 }
 
 /* CREATE SUBJECT BOX */
 
 subjects.forEach((subject,index)=>{
 
-const completed=!!savedData[index];
+    const completed = !!savedData[index];
 
-const card=document.createElement("div");
+    const card = document.createElement("div");
 
-card.className="subject-card";
+    card.className = "subject-card";
 
-card.innerHTML=`
+    card.innerHTML = `
 
-<div class="subject-name">${subject.name}</div>
+        <div class="subject-name">${subject.name}</div>
 
-<div class="subject-subtitle">
-${subject.subtitle}
-</div>
+        <div class="subject-subtitle">
+            ${subject.subtitle}
+        </div>
 
-<div class="target-label">
-আজকের লক্ষ্য
-</div>
+        <div class="target-label">
+            আজকের লক্ষ্য
+        </div>
 
-<div class="timer" id="timer${index}">
-${formatTime(subject.duration)}
-</div>
+        <div class="timer" id="timer${index}">
+            ${formatTime(subject.duration)}
+        </div>
 
-<div class="card-progress">
-<div class="card-progress-fill" id="fill${index}"></div>
-</div>
+        <div class="card-progress">
+            <div class="card-progress-fill" id="fill${index}"></div>
+        </div>
 
-<div class="card-percent" id="percent${index}">
-0% Complete
-</div>
+        <div class="card-percent" id="percent${index}">
+            0% Complete
+        </div>
 
-<div class="timer-buttons">
+        <div class="timer-buttons">
 
-<button class="start-btn"
-onclick="startTimer(${index})">
-START
-</button>
+            <button class="start-btn"
+            onclick="startTimer(${index})">
+                START
+            </button>
 
-<button class="pause-btn"
-onclick="pauseTimer(${index})">
-PAUSE
-</button>
+            <button class="pause-btn"
+            onclick="pauseTimer(${index})">
+                PAUSE
+            </button>
 
-<button class="reset-btn"
-onclick="resetTimer(${index})">
-RESET
-</button>
+            <button class="reset-btn"
+            onclick="resetTimer(${index})">
+                RESET
+            </button>
 
-</div>
+        </div>
 
-<div class="done-box ${completed?'completed':''}"
-id="doneBox${index}">
+        <div class="done-box ${completed?'completed':''}"
+        id="doneBox${index}">
 
-<input type="checkbox"
-id="check${index}"
-${completed?'checked':''}
-onchange="toggleComplete(${index},this.checked)">
+            <input type="checkbox"
+            id="check${index}"
+            ${completed?'checked':''}
+            onchange="toggleComplete(${index},this.checked)">
 
-<label for="check${index}">
-আজকের পড়া সম্পন্ন ✓
-</label>
+            <label for="check${index}">
+                আজকের পড়া সম্পন্ন ✓
+            </label>
 
-</div>
+        </div>
 
-`;
+    `;
 
-grid.appendChild(card);
+    grid.appendChild(card);
 
-timerStates[index]={
+    timerStates[index] = {
 
-remaining:completed?0:subject.duration,
+        remaining:completed ? 0 : subject.duration,
 
-duration:subject.duration,
+        duration:subject.duration,
 
-running:false,
+        running:false,
 
-lastTick:0
+        lastTick:0
 
-};
+    };
 
 });
 
@@ -778,141 +755,135 @@ lastTick:0
 
 function renderTimer(index){
 
-const state=timerStates[index];
+    const state = timerStates[index];
 
-document.getElementById("timer"+index).textContent=
-formatTime(state.remaining);
+    document.getElementById("timer"+index).textContent =
+        formatTime(state.remaining);
 
-let progress=
-(state.duration-state.remaining)/state.duration*100;
+    let progress =
+        (state.duration-state.remaining)/state.duration*100;
 
-if(document.getElementById("check"+index).checked){
+    if(document.getElementById("check"+index).checked){
+        progress = 100;
+    }
 
-progress=100;
+    progress = Math.max(0,Math.min(100,progress));
 
+    document.getElementById("fill"+index).style.width =
+        progress+"%";
+
+    document.getElementById("percent"+index).textContent =
+        Math.round(progress)+"% Complete";
 }
 
-progress=Math.max(0,Math.min(100,progress));
-
-document.getElementById("fill"+index).style.width=
-progress+"%";
-
-document.getElementById("percent"+index).textContent=
-Math.round(progress)+"% Complete";
-
-}
-
-/* START */
+/* START TIMER */
 
 function startTimer(index){
 
-const state=timerStates[index];
+    const state = timerStates[index];
 
-if(
-document.getElementById("check"+index).checked ||
-state.remaining<=0
-)return;
+    if(
+        document.getElementById("check"+index).checked ||
+        state.remaining<=0
+    ) return;
 
-if(!state.running){
+    if(!state.running){
 
-state.running=true;
+        state.running = true;
 
-state.lastTick=Date.now();
+        state.lastTick = Date.now();
 
+    }
 }
 
-}
-
-/* PAUSE */
+/* PAUSE TIMER */
 
 function pauseTimer(index){
 
-timerStates[index].running=false;
+    timerStates[index].running = false;
 
 }
 
-/* RESET */
+/* RESET TIMER */
 
 function resetTimer(index){
 
-const state=timerStates[index];
+    const state = timerStates[index];
 
-state.running=false;
+    state.running = false;
 
-state.remaining=state.duration;
+    state.remaining = state.duration;
 
-document.getElementById("check"+index).checked=false;
+    document.getElementById("check"+index).checked = false;
 
-document.getElementById("doneBox"+index)
-.classList.remove("completed");
+    document.getElementById("doneBox"+index)
+        .classList.remove("completed");
 
-saveDailyData();
+    saveDailyData();
 
-renderTimer(index);
+    renderTimer(index);
 
-updateProgress();
-
+    updateProgress();
 }
 
 /* COMPLETE */
 
 function toggleComplete(index,checked){
 
-const state=timerStates[index];
+    const state = timerStates[index];
 
-state.running=false;
+    state.running = false;
 
-document.getElementById("doneBox"+index)
-.classList.toggle("completed",checked);
+    document.getElementById("doneBox"+index)
+        .classList.toggle("completed",checked);
 
-state.remaining=checked?0:state.duration;
+    state.remaining = checked ? 0 : state.duration;
 
-renderTimer(index);
+    renderTimer(index);
 
-saveDailyData();
+    saveDailyData();
 
-updateProgress();
-
+    updateProgress();
 }
 
 /* TIMER LOOP */
 
 function timerLoop(){
 
-const now=Date.now();
+    const now = Date.now();
 
-timerStates.forEach((state,index)=>{
+    timerStates.forEach((state,index)=>{
 
-if(!state.running)return;
+        if(!state.running) return;
 
-const elapsed=(now-state.lastTick)/1000;
+        const elapsed = (now-state.lastTick)/1000;
 
-state.lastTick=now;
+        state.lastTick = now;
 
-state.remaining=Math.max(
-0,state.remaining-elapsed
-);
+        state.remaining = Math.max(
+            0,state.remaining-elapsed
+        );
 
-if(state.remaining<=0){
+        if(state.remaining<=0){
 
-state.remaining=0;
+            state.remaining = 0;
 
-state.running=false;
+            state.running = false;
 
-document.getElementById("check"+index).checked=true;
+            document.getElementById("check"+index).checked = true;
 
-document.getElementById("doneBox"+index)
-.classList.add("completed");
+            document.getElementById("doneBox"+index)
+                .classList.add("completed");
 
-saveDailyData();
+            saveDailyData();
 
-updateProgress();
+            updateProgress();
 
-}
+        }
 
-renderTimer(index);
+        renderTimer(index);
 
-});
+    });
 
 }
 
@@ -920,27 +891,27 @@ renderTimer(index);
 
 function saveDailyData(){
 
-const data={};
+    const data = {};
 
-subjects.forEach((subject,index)=>{
+    subjects.forEach((subject,index)=>{
 
-data[index]=
-document.getElementById("check"+index).checked;
+        data[index] =
+            document.getElementById("check"+index).checked;
 
-});
+    });
 
-try{
+    try{
 
-localStorage.setItem(
-"dakhilDaily_"+getTodayKey(),
-JSON.stringify(data)
-);
+        localStorage.setItem(
+            "dakhilDaily_"+getTodayKey(),
+            JSON.stringify(data)
+        );
 
-}catch(e){
+    }catch(e){
 
-console.error(e);
+        console.error(e);
 
-}
+    }
 
 }
 
@@ -948,31 +919,29 @@ console.error(e);
 
 function updateProgress(){
 
-const total=subjects.length;
+    const total = subjects.length;
 
-let completed=0;
+    let completed = 0;
 
-subjects.forEach((subject,index)=>{
+    subjects.forEach((subject,index)=>{
 
-if(document.getElementById("check"+index).checked){
+        if(document.getElementById("check"+index).checked){
+            completed++;
+        }
 
-completed++;
+    });
 
-}
+    const percent = Math.round(completed/total*100);
 
-});
+    document.getElementById("total").textContent = total;
 
-const percent=Math.round(completed/total*100);
+    document.getElementById("completed").textContent = completed;
 
-document.getElementById("total").textContent=total;
+    document.getElementById("percent").textContent =
+        percent+"%";
 
-document.getElementById("completed").textContent=completed;
-
-document.getElementById("percent").textContent=
-percent+"%";
-
-document.getElementById("progressFill").style.width=
-percent+"%";
+    document.getElementById("progressFill").style.width =
+        percent+"%";
 
 }
 
@@ -991,31 +960,83 @@ setInterval(timerLoop,250);
 updateProgress();
 
 subjects.forEach((subject,index)=>{
-
-renderTimer(index);
-
+    renderTimer(index);
 });
 
-/* SERVICE WORKER UPDATE */
+/* SERVICE WORKER UPDATE SYSTEM */
 
 if("serviceWorker" in navigator){
 
-window.addEventListener("load",async function(){
+    let refreshing = false;
 
-try{
+    navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
 
-const registration=
-await navigator.serviceWorker.register("./sw.js");
+            if(refreshing) return;
 
-registration.update();
+            refreshing = true;
 
-}catch(error){
+            window.location.reload();
 
-console.error("Service Worker Error:",error);
+        }
+    );
 
-}
+    window.addEventListener("load",async()=>{
 
-});
+        try{
+
+            const registration =
+                await navigator.serviceWorker.register(
+                    "./service-worker.js",
+                    {updateViaCache:"none"}
+                );
+
+            await registration.update();
+
+            registration.addEventListener(
+                "updatefound",
+                ()=>{
+
+                    const newWorker = registration.installing;
+
+                    if(newWorker){
+
+                        newWorker.addEventListener(
+                            "statechange",
+                            ()=>{
+
+                                if(
+                                    newWorker.state==="installed" &&
+                                    navigator.serviceWorker.controller
+                                ){
+
+                                    console.log(
+                                        "New update installed!"
+                                    );
+
+                                }
+
+                            }
+                        );
+
+                    }
+
+                }
+            );
+
+            console.log("Update system active!");
+
+        }catch(error){
+
+            console.error(
+                "Service Worker Error:",
+                error
+            );
+
+        }
+
+    });
 
 }
 
