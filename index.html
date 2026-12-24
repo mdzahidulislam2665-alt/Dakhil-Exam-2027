@@ -16,134 +16,457 @@
 *{margin:0;padding:0;box-sizing:border-box}
 
 body{
-background:radial-gradient(circle at top left,#102C50 0%,transparent 35%),linear-gradient(145deg,#050D1C,#0B1E38,#061426);
-color:#F1F8FF;font-family:Arial,sans-serif;padding:18px 12px;
+background:
+radial-gradient(circle at top left,#102C50 0%,transparent 35%),
+linear-gradient(145deg,#050D1C,#0B1E38,#061426);
+color:#F1F8FF;
+font-family:Arial,sans-serif;
+padding:18px 12px;
 }
 
-header{text-align:center;padding:35px 10px}
-.header-tag{
-display:inline-block;background:linear-gradient(135deg,#123D63,#102B46);
-border:1px solid #299DDB;color:#64D9FF;padding:8px 17px;
-border-radius:30px;font-size:10px;letter-spacing:2px;margin-bottom:18px;
+/* ===== FUTURISTIC 3D HEADER ===== */
+
+header{
+position:relative;
+overflow:hidden;
+isolation:isolate;
+text-align:center;
+padding:45px 12px 42px;
+margin:5px 0 22px;
+border-radius:28px;
+background:
+radial-gradient(ellipse at 50% 0%,#087ACB70,transparent 60%),
+linear-gradient(145deg,#102F55,#07172D 55%,#03101F);
+border:1px solid #258FEA80;
+box-shadow:
+0 12px 35px #007BFF25,
+inset 0 1px 1px #FFFFFF25,
+inset 0 -15px 35px #008CFF15;
 }
-header h1{color:#43DFFF;font-size:28px;font-weight:900;letter-spacing:1px;text-shadow:0 0 20px #00BFFF80}
-header p{color:#A5BED8;margin-top:12px;font-size:11px;letter-spacing:2px}
+
+header::before{
+content:"";
+position:absolute;
+width:230px;
+height:230px;
+border-radius:50%;
+background:#008CFF;
+filter:blur(85px);
+opacity:.22;
+top:-130px;
+left:50%;
+transform:translateX(-50%);
+animation:blueGlow 5s ease-in-out infinite alternate;
+z-index:-1;
+}
+
+header::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+120deg,
+transparent 35%,
+#36CFFF12 50%,
+transparent 65%
+);
+background-size:200% 100%;
+animation:lightSweep 7s linear infinite;
+pointer-events:none;
+z-index:-1;
+}
+
+@keyframes blueGlow{
+from{
+opacity:.15;
+transform:translateX(-50%) scale(.8);
+}
+to{
+opacity:.4;
+transform:translateX(-50%) scale(1.3);
+}
+}
+
+@keyframes lightSweep{
+from{background-position:100% 0}
+to{background-position:-100% 0}
+}
+
+.header-tag{
+display:inline-block;
+background:linear-gradient(135deg,#164B79,#092744);
+border:1px solid #40CFFF;
+color:#85E7FF;
+padding:9px 17px;
+border-radius:30px;
+font-size:10px;
+letter-spacing:2px;
+margin-bottom:22px;
+box-shadow:0 0 18px #00AFFF30;
+position:relative;
+}
+
+header h1{
+color:#70E4FF;
+font-size:clamp(23px,6vw,31px);
+font-weight:900;
+letter-spacing:1.5px;
+text-shadow:
+0 0 10px #00BFFF,
+0 0 25px #008CFF80;
+position:relative;
+}
+
+header p{
+color:#A9C9E8;
+margin-top:14px;
+font-size:10px;
+letter-spacing:1.5px;
+line-height:1.8;
+position:relative;
+}
+
+/* ===== LIVE TIME ===== */
 
 .live-box{
 background:linear-gradient(135deg,#102C50,#0B2342,#123D65);
-border:1px solid #399BFF;border-radius:22px;padding:22px 15px;
-display:flex;justify-content:space-between;align-items:center;gap:10px;
-margin-bottom:20px;box-shadow:0 8px 25px #0066CC20,inset 0 0 18px #399BFF15;
+border:1px solid #399BFF;
+border-radius:22px;
+padding:22px 15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:20px;
+box-shadow:0 8px 25px #0066CC20,inset 0 0 18px #399BFF15;
 }
-.live-box small{color:#A9D7FF;font-size:10px;letter-spacing:1.5px}
-.live-box h2{color:#55BFFF;margin-top:11px;font-size:clamp(16px,4.5vw,21px)}
+
+.live-box small{
+color:#A9D7FF;
+font-size:10px;
+letter-spacing:1.5px;
+}
+
+.live-box h2{
+color:#55BFFF;
+margin-top:11px;
+font-size:clamp(16px,4.5vw,21px);
+}
+
+/* ===== EXAM COUNTDOWN ===== */
 
 .exam-box{
 background:linear-gradient(145deg,#34234D,#251A42,#43265D);
-border:1.5px solid #B78AFF;border-radius:25px;padding:26px 12px;
-text-align:center;box-shadow:0 8px 28px #9B59FF20,inset 0 0 22px #B78AFF12;
+border:1.5px solid #B78AFF;
+border-radius:25px;
+padding:26px 12px;
+text-align:center;
+box-shadow:0 8px 28px #9B59FF20,inset 0 0 22px #B78AFF12;
 }
-.exam-box h2{color:#E0BDFF;font-size:21px}
-.exam-box p{color:#D4BCEB;margin:18px 0 25px;font-size:13px}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+
+.exam-box h2{
+color:#E0BDFF;
+font-size:21px;
+}
+
+.exam-box p{
+color:#D4BCEB;
+margin:18px 0 25px;
+font-size:13px;
+}
+
+.countdown{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:7px;
+}
+
 .count{
 background:linear-gradient(145deg,#241936,#37234D);
-border:1px solid #A77AE0;border-radius:14px;padding:17px 2px;
+border:1px solid #A77AE0;
+border-radius:14px;
+padding:17px 2px;
 }
-.count h1{color:#D8B4FF;font-size:clamp(19px,5vw,25px)}
-.count small{display:block;color:#D0B8E8;margin-top:10px;font-size:9px}
-.message{color:#FFD68A;margin-top:24px;font-size:14px;font-weight:bold}
+
+.count h1{
+color:#D8B4FF;
+font-size:clamp(19px,5vw,25px);
+}
+
+.count small{
+display:block;
+color:#D0B8E8;
+margin-top:10px;
+font-size:9px;
+}
+
+.message{
+color:#FFD68A;
+margin-top:24px;
+font-size:14px;
+font-weight:bold;
+}
+
+/* ===== PERFORMANCE ===== */
 
 .progress-title{
-color:#67E8B6;text-align:center;margin:38px 0 20px;
+color:#67E8B6;
+text-align:center;
+margin:38px 0 20px;
 font-size:22px;
 }
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+
 .stat{
 background:linear-gradient(145deg,#123F36,#0D302B,#185244);
-border:1px solid #4EE0A5;border-radius:17px;text-align:center;
+border:1px solid #4EE0A5;
+border-radius:17px;
+text-align:center;
 padding:20px 3px;
 }
-.stat h1{color:#66E8B6;font-size:25px}
-.stat p{color:#B5E9D5;font-size:10px;margin-top:11px}
-.progress-bar{
-height:13px;background:#12352F;border:1px solid #3BBF8C;
-border-radius:20px;margin-top:19px;overflow:hidden;
+
+.stat h1{
+color:#66E8B6;
+font-size:25px;
 }
+
+.stat p{
+color:#B5E9D5;
+font-size:10px;
+margin-top:11px;
+}
+
+.progress-bar{
+height:13px;
+background:#12352F;
+border:1px solid #3BBF8C;
+border-radius:20px;
+margin-top:19px;
+overflow:hidden;
+}
+
 #progressFill{
-height:100%;width:0%;
+height:100%;
+width:0%;
 background:linear-gradient(90deg,#00C98D,#45E8B4,#B7F36B);
 transition:width .3s;
 }
 
+/* ===== SUBJECTS ===== */
+
 .subject-title{
-text-align:center;color:#43DFFF;font-size:23px;
+text-align:center;
+color:#43DFFF;
+font-size:23px;
 margin:40px 0 22px;
 }
-.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.subject-card{
-border-radius:20px;padding:14px 10px;min-width:0;
-box-shadow:0 6px 18px #0005;display:flex;flex-direction:column;
-border:2px solid transparent;transition:transform .2s;
-}
-.subject-card:active{transform:scale(.98)}
 
-.subject-card:nth-child(6n+1){background:linear-gradient(150deg,#EAF7FF,#CDEAFF);border-color:#73BFFF}
-.subject-card:nth-child(6n+2){background:linear-gradient(150deg,#EDFFF4,#CBF5DA);border-color:#72D9A0}
-.subject-card:nth-child(6n+3){background:linear-gradient(150deg,#F6EDFF,#E5D3FF);border-color:#BD91F0}
-.subject-card:nth-child(6n+4){background:linear-gradient(150deg,#FFF3E8,#FFDCC7);border-color:#F3AA79}
-.subject-card:nth-child(6n+5){background:linear-gradient(150deg,#FFF0F5,#FFD9E6);border-color:#F29AB8}
-.subject-card:nth-child(6n+6){background:linear-gradient(150deg,#FFFBE9,#FFF0BD);border-color:#E6CA70}
+.subject-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.subject-card{
+border-radius:20px;
+padding:14px 10px;
+min-width:0;
+box-shadow:0 6px 18px #0005;
+display:flex;
+flex-direction:column;
+border:2px solid transparent;
+transition:transform .2s;
+}
+
+.subject-card:active{
+transform:scale(.98);
+}
+
+.subject-card:nth-child(6n+1){
+background:linear-gradient(150deg,#EAF7FF,#CDEAFF);
+border-color:#73BFFF;
+}
+
+.subject-card:nth-child(6n+2){
+background:linear-gradient(150deg,#EDFFF4,#CBF5DA);
+border-color:#72D9A0;
+}
+
+.subject-card:nth-child(6n+3){
+background:linear-gradient(150deg,#F6EDFF,#E5D3FF);
+border-color:#BD91F0;
+}
+
+.subject-card:nth-child(6n+4){
+background:linear-gradient(150deg,#FFF3E8,#FFDCC7);
+border-color:#F3AA79;
+}
+
+.subject-card:nth-child(6n+5){
+background:linear-gradient(150deg,#FFF0F5,#FFD9E6);
+border-color:#F29AB8;
+}
+
+.subject-card:nth-child(6n+6){
+background:linear-gradient(150deg,#FFFBE9,#FFF0BD);
+border-color:#E6CA70;
+}
 
 .subject-name{
-color:#12385A;font-size:17px;font-weight:800;line-height:1.4;
-min-height:46px;display:flex;align-items:flex-start;
+color:#12385A;
+font-size:17px;
+font-weight:800;
+line-height:1.4;
+min-height:46px;
+display:flex;
+align-items:flex-start;
 }
-.subject-subtitle{color:#36546E;font-size:11px;min-height:30px;margin-top:4px}
-.target-label{color:#405C76;font-size:11px;text-align:center;margin-top:5px}
-.timer{
-color:#102D4A;font-size:clamp(19px,5vw,25px);
-font-weight:900;text-align:center;margin:17px 0;
-font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-.card-progress{width:100%;height:10px;background:#AFCBE0;border-radius:20px;overflow:hidden}
-.card-progress-fill{
-height:100%;width:0%;
-background:linear-gradient(90deg,#168BD1,#38C9E8);
-border-radius:20px;transition:width .3s;
-}
-.card-percent{color:#245779;text-align:center;font-size:12px;margin:10px 0 15px;font-weight:700}
 
-.timer-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.timer-buttons button{
-border:0;border-radius:11px;padding:12px 2px;
-font-size:clamp(10px,2.8vw,13px);font-weight:900;cursor:pointer;
+.subject-subtitle{
+color:#36546E;
+font-size:11px;
+min-height:30px;
+margin-top:4px;
 }
-.start-btn{background:linear-gradient(135deg,#078ED1,#06B6D4);color:white}
-.pause-btn{background:#FFC857;color:#533500}
-.reset-btn{background:#EF476F;color:white}
+
+.target-label{
+color:#405C76;
+font-size:11px;
+text-align:center;
+margin-top:5px;
+}
+
+.timer{
+color:#102D4A;
+font-size:clamp(19px,5vw,25px);
+font-weight:900;
+text-align:center;
+margin:17px 0;
+font-variant-numeric:tabular-nums;
+white-space:nowrap;
+}
+
+.card-progress{
+width:100%;
+height:10px;
+background:#AFCBE0;
+border-radius:20px;
+overflow:hidden;
+}
+
+.card-progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#168BD1,#38C9E8);
+border-radius:20px;
+transition:width .3s;
+}
+
+.card-percent{
+color:#245779;
+text-align:center;
+font-size:12px;
+margin:10px 0 15px;
+font-weight:700;
+}
+
+/* ===== TIMER BUTTONS ===== */
+
+.timer-buttons{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:5px;
+}
+
+.timer-buttons button{
+border:0;
+border-radius:11px;
+padding:12px 2px;
+font-size:clamp(10px,2.8vw,13px);
+font-weight:900;
+cursor:pointer;
+}
+
+.start-btn{
+background:linear-gradient(135deg,#078ED1,#06B6D4);
+color:white;
+}
+
+.pause-btn{
+background:#FFC857;
+color:#533500;
+}
+
+.reset-btn{
+background:#EF476F;
+color:white;
+}
+
+/* ===== COMPLETION ===== */
 
 .done-box{
-background:#FFFFFF80;border:1px solid #91B8D3;
-border-radius:12px;padding:12px 8px;margin-top:14px;
-display:flex;align-items:center;gap:8px;min-height:65px;
+background:#FFFFFF80;
+border:1px solid #91B8D3;
+border-radius:12px;
+padding:12px 8px;
+margin-top:14px;
+display:flex;
+align-items:center;
+gap:8px;
+min-height:65px;
 }
-.done-box input{width:22px;height:22px;accent-color:#168BD1;flex-shrink:0}
-.done-box label{color:#173B59;font-size:12px;line-height:1.5}
-.done-box.completed{border:1px solid #39A879;background:#B7F3D0}
 
-footer{text-align:center;color:#8DB8D9;font-size:11px;padding:35px 0 15px;line-height:2;letter-spacing:1px}
+.done-box input{
+width:22px;
+height:22px;
+accent-color:#168BD1;
+flex-shrink:0;
+}
+
+.done-box label{
+color:#173B59;
+font-size:12px;
+line-height:1.5;
+}
+
+.done-box.completed{
+border:1px solid #39A879;
+background:#B7F3D0;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+text-align:center;
+color:#8DB8D9;
+font-size:11px;
+padding:35px 0 15px;
+line-height:2;
+letter-spacing:1px;
+}
+
+/* ===== MOBILE ===== */
 
 @media(max-width:340px){
 .subject-grid{gap:8px}
 .subject-card{padding:11px 7px}
 .subject-name{font-size:15px}
-.timer-buttons button{font-size:9px;padding:11px 1px}
+.timer-buttons button{
+font-size:9px;
+padding:11px 1px;
+}
 }
 </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
 <div class="header-tag">✦ PERSONAL STUDY DASHBOARD ✦</div>
@@ -151,41 +474,85 @@ footer{text-align:center;color:#8DB8D9;font-size:11px;padding:35px 0 15px;line-h
 <p>YOUR JOURNEY TO SUCCESS STARTS HERE</p>
 </header>
 
+<!-- LIVE TIME -->
+
 <section class="live-box">
 <div>
 <small>◉ LIVE TIME</small>
 <h2 id="clock">00:00:00</h2>
 </div>
+
 <div style="text-align:right">
 <small>▣ TODAY'S DATE</small>
 <h2 id="today">Loading...</h2>
 </div>
 </section>
 
+<!-- COUNTDOWN -->
+
 <section class="exam-box">
 <h2>🎓 MY EXAM COUNTDOWN</h2>
 <p>EXAM DATE : 14 MARCH 2027</p>
+
 <div class="countdown">
-<div class="count"><h1 id="days">0</h1><small>DAYS</small></div>
-<div class="count"><h1 id="hours">0</h1><small>HOURS</small></div>
-<div class="count"><h1 id="minutes">0</h1><small>MINUTES</small></div>
-<div class="count"><h1 id="seconds">0</h1><small>SECONDS</small></div>
+<div class="count">
+<h1 id="days">0</h1>
+<small>DAYS</small>
 </div>
-<div class="message" id="message">YOUR DREAM • YOUR DESTINATION</div>
+
+<div class="count">
+<h1 id="hours">0</h1>
+<small>HOURS</small>
+</div>
+
+<div class="count">
+<h1 id="minutes">0</h1>
+<small>MINUTES</small>
+</div>
+
+<div class="count">
+<h1 id="seconds">0</h1>
+<small>SECONDS</small>
+</div>
+</div>
+
+<div class="message" id="message">
+YOUR DREAM • YOUR DESTINATION
+</div>
 </section>
+
+<!-- PERFORMANCE -->
 
 <h2 class="progress-title">📊 TODAY'S PERFORMANCE</h2>
 
 <section class="stats">
-<div class="stat"><h1 id="total">11</h1><p>Total Subjects</p></div>
-<div class="stat"><h1 id="completed">0</h1><p>Completed</p></div>
-<div class="stat"><h1 id="percent">0%</h1><p>Progress</p></div>
+<div class="stat">
+<h1 id="total">11</h1>
+<p>Total Subjects</p>
+</div>
+
+<div class="stat">
+<h1 id="completed">0</h1>
+<p>Completed</p>
+</div>
+
+<div class="stat">
+<h1 id="percent">0%</h1>
+<p>Progress</p>
+</div>
 </section>
 
-<div class="progress-bar"><div id="progressFill"></div></div>
+<div class="progress-bar">
+<div id="progressFill"></div>
+</div>
+
+<!-- SUBJECTS -->
 
 <h2 class="subject-title">📚 MY DAILY SUBJECTS</h2>
+
 <section class="subject-grid" id="subjectGrid"></section>
+
+<!-- FOOTER -->
 
 <footer>
 DAKHIL EXAM-2027<br>
@@ -199,28 +566,44 @@ MY PERSONAL STUDY MANAGEMENT<br>
 
 function updateClock(){
 const now=new Date();
-document.getElementById("clock").textContent=now.toLocaleTimeString("en-GB");
-document.getElementById("today").textContent=now.toLocaleDateString("en-GB",{
-day:"2-digit",month:"short",year:"numeric"
+
+document.getElementById("clock").textContent=
+now.toLocaleTimeString("en-GB");
+
+document.getElementById("today").textContent=
+now.toLocaleDateString("en-GB",{
+day:"2-digit",
+month:"short",
+year:"numeric"
 });
 }
 
 /* EXAM COUNTDOWN */
 
 function updateCountdown(){
+
 const exam=new Date(2027,2,14,0,0,0);
 const now=new Date();
+
 let diff=exam-now;
 
 if(diff<=0){
-document.getElementById("message").textContent="পরীক্ষার দিন এসে গেছে!";
+document.getElementById("message").textContent=
+"পরীক্ষার দিন এসে গেছে!";
 diff=0;
 }
 
-document.getElementById("days").textContent=Math.floor(diff/86400000);
-document.getElementById("hours").textContent=Math.floor(diff%86400000/3600000);
-document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
-document.getElementById("seconds").textContent=Math.floor(diff%60000/1000);
+document.getElementById("days").textContent=
+Math.floor(diff/86400000);
+
+document.getElementById("hours").textContent=
+Math.floor(diff%86400000/3600000);
+
+document.getElementById("minutes").textContent=
+Math.floor(diff%3600000/60000);
+
+document.getElementById("seconds").textContent=
+Math.floor(diff%60000/1000);
 }
 
 /* SUBJECTS */
@@ -242,7 +625,9 @@ const subjects=[
 /* DAILY STORAGE */
 
 function getTodayKey(){
+
 const d=new Date();
+
 return [
 d.getFullYear(),
 String(d.getMonth()+1).padStart(2,"0"),
@@ -266,11 +651,16 @@ const timerStates=[];
 /* FORMAT TIMER */
 
 function formatTime(seconds){
+
 seconds=Math.ceil(seconds);
+
 const h=Math.floor(seconds/3600);
 const m=Math.floor((seconds%3600)/60);
 const s=seconds%60;
-return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
+
+return [h,m,s].map(v=>
+String(v).padStart(2,"0")
+).join(":");
 }
 
 /* CREATE SUBJECT CARDS */
@@ -278,27 +668,61 @@ return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
 subjects.forEach((subject,index)=>{
 
 const completed=!!savedData[index];
+
 const card=document.createElement("div");
 card.className="subject-card";
 
 card.innerHTML=`
+
 <div class="subject-name">${subject.name}</div>
+
 <div class="subject-subtitle">${subject.subtitle}</div>
+
 <div class="target-label">আজকের লক্ষ্য</div>
-<div class="timer" id="timer${index}">${formatTime(completed?0:subject.duration)}</div>
+
+<div class="timer" id="timer${index}">
+${formatTime(completed?0:subject.duration)}
+</div>
+
 <div class="card-progress">
 <div class="card-progress-fill" id="fill${index}"></div>
 </div>
-<div class="card-percent" id="percent${index}">${completed?100:0}% Complete</div>
-<div class="timer-buttons">
-<button class="start-btn" onclick="startTimer(${index})">START</button>
-<button class="pause-btn" onclick="pauseTimer(${index})">PAUSE</button>
-<button class="reset-btn" onclick="resetTimer(${index})">RESET</button>
+
+<div class="card-percent" id="percent${index}">
+${completed?100:0}% Complete
 </div>
-<div class="done-box ${completed?'completed':''}" id="doneBox${index}">
-<input type="checkbox" id="check${index}" ${completed?'checked':''}
+
+<div class="timer-buttons">
+
+<button class="start-btn"
+onclick="startTimer(${index})">
+START
+</button>
+
+<button class="pause-btn"
+onclick="pauseTimer(${index})">
+PAUSE
+</button>
+
+<button class="reset-btn"
+onclick="resetTimer(${index})">
+RESET
+</button>
+
+</div>
+
+<div class="done-box ${completed?'completed':''}"
+id="doneBox${index}">
+
+<input type="checkbox"
+id="check${index}"
+${completed?'checked':''}
 onchange="toggleComplete(${index},this.checked)">
-<label for="check${index}">আজকের পড়া সম্পন্ন ✓</label>
+
+<label for="check${index}">
+আজকের পড়া সম্পন্ন ✓
+</label>
+
 </div>
 `;
 
@@ -316,26 +740,38 @@ lastTick:0
 /* RENDER TIMER */
 
 function renderTimer(index){
+
 const state=timerStates[index];
 
-document.getElementById("timer"+index).textContent=formatTime(state.remaining);
+document.getElementById("timer"+index).textContent=
+formatTime(state.remaining);
 
-let progress=(state.duration-state.remaining)/state.duration*100;
+let progress=
+(state.duration-state.remaining)/state.duration*100;
 
-if(document.getElementById("check"+index).checked)progress=100;
+if(document.getElementById("check"+index).checked){
+progress=100;
+}
 
 progress=Math.max(0,Math.min(100,progress));
 
-document.getElementById("fill"+index).style.width=progress+"%";
-document.getElementById("percent"+index).textContent=Math.round(progress)+"% Complete";
+document.getElementById("fill"+index).style.width=
+progress+"%";
+
+document.getElementById("percent"+index).textContent=
+Math.round(progress)+"% Complete";
 }
 
 /* START */
 
 function startTimer(index){
+
 const state=timerStates[index];
 
-if(document.getElementById("check"+index).checked||state.remaining<=0)return;
+if(
+document.getElementById("check"+index).checked||
+state.remaining<=0
+)return;
 
 if(!state.running){
 state.running=true;
@@ -352,13 +788,16 @@ timerStates[index].running=false;
 /* RESET */
 
 function resetTimer(index){
+
 const state=timerStates[index];
 
 state.running=false;
 state.remaining=state.duration;
 
 document.getElementById("check"+index).checked=false;
-document.getElementById("doneBox"+index).classList.remove("completed");
+
+document.getElementById("doneBox"+index)
+.classList.remove("completed");
 
 saveDailyData();
 renderTimer(index);
@@ -368,10 +807,13 @@ updateProgress();
 /* COMPLETE */
 
 function toggleComplete(index,checked){
+
 const state=timerStates[index];
 
 state.running=false;
-document.getElementById("doneBox"+index).classList.toggle("completed",checked);
+
+document.getElementById("doneBox"+index)
+.classList.toggle("completed",checked);
 
 state.remaining=checked?0:state.duration;
 
@@ -383,6 +825,7 @@ updateProgress();
 /* TIMER LOOP */
 
 function timerLoop(){
+
 const now=Date.now();
 
 timerStates.forEach((state,index)=>{
@@ -390,57 +833,86 @@ timerStates.forEach((state,index)=>{
 if(!state.running)return;
 
 const elapsed=(now-state.lastTick)/1000;
+
 state.lastTick=now;
 
-state.remaining=Math.max(0,state.remaining-elapsed);
+state.remaining=Math.max(
+0,
+state.remaining-elapsed
+);
 
 if(state.remaining<=0){
+
 state.remaining=0;
 state.running=false;
 
 document.getElementById("check"+index).checked=true;
-document.getElementById("doneBox"+index).classList.add("completed");
+
+document.getElementById("doneBox"+index)
+.classList.add("completed");
 
 saveDailyData();
 updateProgress();
 }
 
 renderTimer(index);
+
 });
 }
 
 /* SAVE DAILY DATA */
 
 function saveDailyData(){
+
 const data={};
 
 subjects.forEach((subject,index)=>{
+
 data[index]=document.getElementById("check"+index).checked;
+
 });
 
 try{
-localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+
+localStorage.setItem(
+STORAGE_KEY,
+JSON.stringify(data)
+);
+
 }catch(e){
+
 console.error("Storage Error:",e);
+
 }
 }
 
 /* UPDATE PROGRESS */
 
 function updateProgress(){
+
 const total=subjects.length;
+
 let completed=0;
 
 subjects.forEach((subject,index)=>{
-if(document.getElementById("check"+index).checked)completed++;
+
+if(document.getElementById("check"+index).checked){
+completed++;
+}
+
 });
 
 const percent=Math.round(completed/total*100);
 
 document.getElementById("total").textContent=total;
+
 document.getElementById("completed").textContent=completed;
-document.getElementById("percent").textContent=percent+"%";
-document.getElementById("progressFill").style.width=percent+"%";
+
+document.getElementById("percent").textContent=
+percent+"%";
+
+document.getElementById("progressFill").style.width=
+percent+"%";
 }
 
 /* INITIALIZE */
@@ -453,7 +925,9 @@ setInterval(updateClock,1000);
 setInterval(updateCountdown,1000);
 setInterval(timerLoop,250);
 
-subjects.forEach((subject,index)=>renderTimer(index));
+subjects.forEach((subject,index)=>{
+renderTimer(index);
+});
 
 /* =================================
    AUTO UPDATE SYSTEM
@@ -463,7 +937,9 @@ if("serviceWorker" in navigator){
 
 let refreshing=false;
 
-navigator.serviceWorker.addEventListener("controllerchange",()=>{
+navigator.serviceWorker.addEventListener(
+"controllerchange",
+()=>{
 
 if(refreshing)return;
 
@@ -476,7 +952,8 @@ window.addEventListener("load",async()=>{
 
 try{
 
-const registration=await navigator.serviceWorker.register(
+const registration=
+await navigator.serviceWorker.register(
 "./service-worker.js",
 {updateViaCache:"none"}
 );
@@ -499,15 +976,22 @@ if(!newWorker)return;
 
 newWorker.addEventListener("statechange",()=>{
 
-if(newWorker.state==="installed"&&navigator.serviceWorker.controller){
+if(
+newWorker.state==="installed"&&
+navigator.serviceWorker.controller
+){
+
 console.log("New Version Installed!");
+
 }
 
 });
 
 });
 
-console.log("DAKHIL EXAM-2027 AUTO UPDATE ACTIVE");
+console.log(
+"DAKHIL EXAM-2027 AUTO UPDATE ACTIVE"
+);
 
 }catch(error){
 
@@ -520,5 +1004,6 @@ console.error("Service Worker Error:",error);
 }
 
 </script>
+
 </body>
 </html>
