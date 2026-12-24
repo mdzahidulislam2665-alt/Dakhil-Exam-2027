@@ -1,0 +1,9 @@
+{
+  "appId": "com.zahid.dakhilexam2027",
+  "appName": "Dakhil Exam-2027",
+  "webDir": "www",
+  "server": {
+    "url": "https://mdzahidulislam2665-alt.github.io/Dakhil-Exam-2027/",
+    "cleartext": false
+  }
+}
