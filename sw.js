@@ -1,74 +1,69 @@
 
-const CACHE_NAME = "dakhil-exam-2027-v1";
+const CACHE_NAME = "dakhil-exam-2027-v2";
 
 const APP_FILES = [
     "./",
     "./index.html",
-    "./style.css",
-    "./script.js",
     "./manifest.json",
     "./icon-192.png",
     "./icon-512.png"
 ];
 
-// Install
+// INSTALL
 self.addEventListener("install", event => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => {
-            return cache.addAll(APP_FILES);
-        })
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(APP_FILES))
+            .then(() => self.skipWaiting())
     );
-
-    self.skipWaiting();
 });
 
-// Activate
+// ACTIVATE
 self.addEventListener("activate", event => {
     event.waitUntil(
-        caches.keys().then(keys => {
-            return Promise.all(
+        caches.keys().then(keys =>
+            Promise.all(
                 keys
                     .filter(key => key !== CACHE_NAME)
                     .map(key => caches.delete(key))
-            );
-        })
+            )
+        ).then(() => self.clients.claim())
     );
-
-    self.clients.claim();
 });
 
-// Fetch
+// FETCH
 self.addEventListener("fetch", event => {
+
     if (event.request.method !== "GET") return;
 
     event.respondWith(
-        fetch(event.request)
-            .then(response => {
-                if (response && response.ok) {
-                    const copy = response.clone();
+        caches.match(event.request).then(cached => {
 
-                    caches.open(CACHE_NAME).then(cache => {
-                        cache.put(event.request, copy);
-                    });
+            if (cached) return cached;
+
+            return fetch(event.request).then(response => {
+
+                if (!response || !response.ok) {
+                    return response;
                 }
 
-                return response;
-            })
-            .catch(async () => {
-                const cached = await caches.match(event.request);
+                const copy = response.clone();
 
-                if (cached) return cached;
+                caches.open(CACHE_NAME).then(cache => {
+                    cache.put(event.request, copy);
+                });
+
+                return response;
+            }).catch(() => {
 
                 if (event.request.mode === "navigate") {
                     return caches.match("./index.html");
                 }
 
-                return new Response("Offline - Please connect to internet.", {
-                    status: 503,
-                    headers: {
-                        "Content-Type": "text/plain"
-                    }
+                return new Response("Internet connection required.", {
+                    status: 503
                 });
-            })
+            });
+        })
     );
 });
