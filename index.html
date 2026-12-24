@@ -178,17 +178,16 @@ header p{
     gap:12px;
 }
 
-/* SUBJECT BOX BASE */
+/* PASTEL SUBJECT BOX */
 
 .subject-card{
-    background:#D9F0FF;
-    border:2px solid #8BC9F5;
     border-radius:20px;
     padding:14px 10px;
     min-width:0;
     box-shadow:0 6px 18px #0005;
     display:flex;
     flex-direction:column;
+    border:2px solid transparent;
     transition:transform .2s,box-shadow .2s;
 }
 
@@ -196,43 +195,41 @@ header p{
     transform:scale(.98);
 }
 
-/* 1. SKY BLUE */
+/* SKY BLUE */
 .subject-card:nth-child(6n+1){
     background:linear-gradient(150deg,#EAF7FF,#CDEAFF);
     border-color:#73BFFF;
 }
 
-/* 2. MINT GREEN */
+/* MINT GREEN */
 .subject-card:nth-child(6n+2){
     background:linear-gradient(150deg,#EDFFF4,#CBF5DA);
     border-color:#72D9A0;
 }
 
-/* 3. LAVENDER */
+/* LAVENDER */
 .subject-card:nth-child(6n+3){
     background:linear-gradient(150deg,#F6EDFF,#E5D3FF);
     border-color:#BD91F0;
 }
 
-/* 4. PEACH */
+/* PEACH */
 .subject-card:nth-child(6n+4){
     background:linear-gradient(150deg,#FFF3E8,#FFDCC7);
     border-color:#F3AA79;
 }
 
-/* 5. LIGHT PINK */
+/* LIGHT PINK */
 .subject-card:nth-child(6n+5){
     background:linear-gradient(150deg,#FFF0F5,#FFD9E6);
     border-color:#F29AB8;
 }
 
-/* 6. CREAM */
+/* CREAM */
 .subject-card:nth-child(6n+6){
     background:linear-gradient(150deg,#FFFBE9,#FFF0BD);
     border-color:#E6CA70;
 }
-
-/* SUBJECT TEXT */
 
 .subject-name{
     color:#12385A;
@@ -432,9 +429,15 @@ MY PERSONAL STUDY MANAGEMENT
 
 function updateClock(){
 const now=new Date();
-document.getElementById("clock").textContent=now.toLocaleTimeString("en-GB");
-document.getElementById("today").textContent=now.toLocaleDateString("en-GB",{
-day:"2-digit",month:"short",year:"numeric"
+
+document.getElementById("clock").textContent=
+now.toLocaleTimeString("en-GB");
+
+document.getElementById("today").textContent=
+now.toLocaleDateString("en-GB",{
+day:"2-digit",
+month:"short",
+year:"numeric"
 });
 }
 
@@ -470,13 +473,22 @@ const subjects=[
 
 function getTodayKey(){
 const d=new Date();
-return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+return [
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,"0"),
+String(d.getDate()).padStart(2,"0")
+].join("-");
 }
 
 let savedData={};
+
 try{
-savedData=JSON.parse(localStorage.getItem("dakhilDaily_"+getTodayKey()))||{};
-}catch(e){savedData={};}
+savedData=JSON.parse(
+localStorage.getItem("dakhilDaily_"+getTodayKey())
+)||{};
+}catch(e){
+savedData={};
+}
 
 const grid=document.getElementById("subjectGrid");
 const timerStates=[];
@@ -486,12 +498,15 @@ seconds=Math.ceil(seconds);
 const h=Math.floor(seconds/3600);
 const m=Math.floor((seconds%3600)/60);
 const s=seconds%60;
+
 return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
 }
 
 subjects.forEach((subject,index)=>{
+
 const completed=!!savedData[index];
 const card=document.createElement("div");
+
 card.className="subject-card";
 
 card.innerHTML=`
@@ -499,15 +514,21 @@ card.innerHTML=`
 <div class="subject-subtitle">${subject.subtitle}</div>
 <div class="target-label">আজকের লক্ষ্য</div>
 <div class="timer" id="timer${index}">${formatTime(subject.duration)}</div>
-<div class="card-progress"><div class="card-progress-fill" id="fill${index}"></div></div>
+<div class="card-progress">
+<div class="card-progress-fill" id="fill${index}"></div>
+</div>
 <div class="card-percent" id="percent${index}">0% Complete</div>
+
 <div class="timer-buttons">
 <button class="start-btn" onclick="startTimer(${index})">START</button>
 <button class="pause-btn" onclick="pauseTimer(${index})">PAUSE</button>
 <button class="reset-btn" onclick="resetTimer(${index})">RESET</button>
 </div>
+
 <div class="done-box ${completed?'completed':''}" id="doneBox${index}">
-<input type="checkbox" id="check${index}" ${completed?'checked':''} onchange="toggleComplete(${index},this.checked)">
+<input type="checkbox" id="check${index}"
+${completed?'checked':''}
+onchange="toggleComplete(${index},this.checked)">
 <label for="check${index}">আজকের পড়া সম্পন্ন ✓</label>
 </div>`;
 
@@ -519,21 +540,36 @@ duration:subject.duration,
 running:false,
 lastTick:0
 };
+
 });
 
 function renderTimer(index){
 const state=timerStates[index];
-document.getElementById("timer"+index).textContent=formatTime(state.remaining);
+
+document.getElementById("timer"+index).textContent=
+formatTime(state.remaining);
+
 let progress=(state.duration-state.remaining)/state.duration*100;
-if(document.getElementById("check"+index).checked)progress=100;
+
+if(document.getElementById("check"+index).checked){
+progress=100;
+}
+
 progress=Math.max(0,Math.min(100,progress));
-document.getElementById("fill"+index).style.width=progress+"%";
-document.getElementById("percent"+index).textContent=Math.round(progress)+"% Complete";
+
+document.getElementById("fill"+index).style.width=
+progress+"%";
+
+document.getElementById("percent"+index).textContent=
+Math.round(progress)+"% Complete";
 }
 
 function startTimer(index){
 const state=timerStates[index];
-if(document.getElementById("check"+index).checked||state.remaining<=0)return;
+
+if(document.getElementById("check"+index).checked ||
+state.remaining<=0)return;
+
 if(!state.running){
 state.running=true;
 state.lastTick=Date.now();
@@ -546,10 +582,13 @@ timerStates[index].running=false;
 
 function resetTimer(index){
 const state=timerStates[index];
+
 state.running=false;
 state.remaining=state.duration;
+
 document.getElementById("check"+index).checked=false;
 document.getElementById("doneBox"+index).classList.remove("completed");
+
 saveDailyData();
 renderTimer(index);
 updateProgress();
@@ -557,9 +596,14 @@ updateProgress();
 
 function toggleComplete(index,checked){
 const state=timerStates[index];
+
 state.running=false;
-document.getElementById("doneBox"+index).classList.toggle("completed",checked);
+
+document.getElementById("doneBox"+index)
+.classList.toggle("completed",checked);
+
 state.remaining=checked?0:state.duration;
+
 renderTimer(index);
 saveDailyData();
 updateProgress();
@@ -567,61 +611,106 @@ updateProgress();
 
 function timerLoop(){
 const now=Date.now();
+
 timerStates.forEach((state,index)=>{
+
 if(!state.running)return;
+
 const elapsed=(now-state.lastTick)/1000;
 state.lastTick=now;
+
 state.remaining=Math.max(0,state.remaining-elapsed);
 
 if(state.remaining<=0){
+
 state.remaining=0;
 state.running=false;
+
 document.getElementById("check"+index).checked=true;
-document.getElementById("doneBox"+index).classList.add("completed");
+
+document.getElementById("doneBox"+index)
+.classList.add("completed");
+
 saveDailyData();
 updateProgress();
 }
+
 renderTimer(index);
+
 });
 }
 
 function saveDailyData(){
 const data={};
+
 subjects.forEach((subject,index)=>{
 data[index]=document.getElementById("check"+index).checked;
 });
+
 try{
-localStorage.setItem("dakhilDaily_"+getTodayKey(),JSON.stringify(data));
-}catch(e){console.error(e);}
+localStorage.setItem(
+"dakhilDaily_"+getTodayKey(),
+JSON.stringify(data)
+);
+}catch(e){
+console.error(e);
+}
 }
 
 function updateProgress(){
 const total=subjects.length;
 let completed=0;
+
 subjects.forEach((subject,index)=>{
-if(document.getElementById("check"+index).checked)completed++;
+if(document.getElementById("check"+index).checked){
+completed++;
+}
 });
+
 const percent=Math.round(completed/total*100);
+
 document.getElementById("total").textContent=total;
 document.getElementById("completed").textContent=completed;
 document.getElementById("percent").textContent=percent+"%";
-document.getElementById("progressFill").style.width=percent+"%";
+
+document.getElementById("progressFill").style.width=
+percent+"%";
 }
 
 updateClock();
 updateCountdown();
+
 setInterval(updateClock,1000);
 setInterval(updateCountdown,1000);
 setInterval(timerLoop,250);
+
 updateProgress();
 
-subjects.forEach((subject,index)=>renderTimer(index));
+subjects.forEach((subject,index)=>{
+renderTimer(index);
+});
+
+/* SERVICE WORKER UPDATE */
 
 if("serviceWorker" in navigator){
-window.addEventListener("load",function(){
-navigator.serviceWorker.register("./sw.js")
-.catch(error=>console.error("Service Worker Error:",error));
+
+window.addEventListener("load",async function(){
+
+try{
+
+const registration=
+await navigator.serviceWorker.register("./sw.js");
+
+registration.update();
+
+}catch(error){
+
+console.error("Service Worker Error:",error);
+
+}
+
 });
+
 }
 
 </script>
