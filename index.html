@@ -178,19 +178,64 @@ header p{
     gap:12px;
 }
 
+/* SUBJECT BOX BASE */
+
 .subject-card{
-    background:linear-gradient(155deg,#164775,#0a1d35);
-    border:1.5px solid #168bd0;
+    background:#D9F0FF;
+    border:2px solid #8BC9F5;
     border-radius:20px;
     padding:14px 10px;
     min-width:0;
-    box-shadow:0 5px 18px #0006;
+    box-shadow:0 6px 18px #0005;
     display:flex;
     flex-direction:column;
+    transition:transform .2s,box-shadow .2s;
 }
 
+.subject-card:active{
+    transform:scale(.98);
+}
+
+/* 1. SKY BLUE */
+.subject-card:nth-child(6n+1){
+    background:linear-gradient(150deg,#EAF7FF,#CDEAFF);
+    border-color:#73BFFF;
+}
+
+/* 2. MINT GREEN */
+.subject-card:nth-child(6n+2){
+    background:linear-gradient(150deg,#EDFFF4,#CBF5DA);
+    border-color:#72D9A0;
+}
+
+/* 3. LAVENDER */
+.subject-card:nth-child(6n+3){
+    background:linear-gradient(150deg,#F6EDFF,#E5D3FF);
+    border-color:#BD91F0;
+}
+
+/* 4. PEACH */
+.subject-card:nth-child(6n+4){
+    background:linear-gradient(150deg,#FFF3E8,#FFDCC7);
+    border-color:#F3AA79;
+}
+
+/* 5. LIGHT PINK */
+.subject-card:nth-child(6n+5){
+    background:linear-gradient(150deg,#FFF0F5,#FFD9E6);
+    border-color:#F29AB8;
+}
+
+/* 6. CREAM */
+.subject-card:nth-child(6n+6){
+    background:linear-gradient(150deg,#FFFBE9,#FFF0BD);
+    border-color:#E6CA70;
+}
+
+/* SUBJECT TEXT */
+
 .subject-name{
-    color:#65eaff;
+    color:#12385A;
     font-size:17px;
     font-weight:800;
     line-height:1.4;
@@ -200,21 +245,21 @@ header p{
 }
 
 .subject-subtitle{
-    color:#a8c9e5;
+    color:#36546E;
     font-size:11px;
     min-height:30px;
     margin-top:4px;
 }
 
 .target-label{
-    color:#c0dcf5;
+    color:#405C76;
     font-size:11px;
     text-align:center;
     margin-top:5px;
 }
 
 .timer{
-    color:#ffffff;
+    color:#102D4A;
     font-size:clamp(19px,5vw,25px);
     font-weight:900;
     text-align:center;
@@ -226,7 +271,7 @@ header p{
 .card-progress{
     width:100%;
     height:10px;
-    background:#234564;
+    background:#AFCBE0;
     border-radius:20px;
     overflow:hidden;
 }
@@ -234,16 +279,17 @@ header p{
 .card-progress-fill{
     height:100%;
     width:0%;
-    background:linear-gradient(90deg,#078ed1,#38e8ff);
+    background:linear-gradient(90deg,#168BD1,#38C9E8);
     border-radius:20px;
     transition:width .3s;
 }
 
 .card-percent{
-    color:#65eaff;
+    color:#245779;
     text-align:center;
     font-size:12px;
     margin:10px 0 15px;
+    font-weight:700;
 }
 
 .timer-buttons{
@@ -282,8 +328,8 @@ header p{
 }
 
 .done-box{
-    background:#0d2945;
-    border:1px solid #234564;
+    background:#FFFFFF80;
+    border:1px solid #91B8D3;
     border-radius:12px;
     padding:12px 8px;
     margin-top:14px;
@@ -296,21 +342,21 @@ header p{
 .done-box input{
     width:22px;
     height:22px;
-    accent-color:#38e8ff;
+    accent-color:#168BD1;
     flex-shrink:0;
     cursor:pointer;
 }
 
 .done-box label{
-    color:#d5eaff;
+    color:#173B59;
     font-size:12px;
     line-height:1.5;
     cursor:pointer;
 }
 
 .done-box.completed{
-    border:1px solid #38e8ff;
-    background:#10456a;
+    border:1px solid #39A879;
+    background:#B7F3D0;
 }
 
 footer{
