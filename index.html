@@ -359,8 +359,6 @@ let d=new Date();
 return "dakhilDaily_"+[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 };
 const SUBJECTS_KEY="dakhilCustomSubjects_v1";
-
-/* NEW: TIMER PERSISTENCE STORAGE */
 const TIMER_STORAGE_KEY="dakhilPersistentTimers_v2";
 
 let subjects=[...defaultSubjects],savedData={};
@@ -372,13 +370,38 @@ savedData=JSON.parse(localStorage.getItem(TODAY_KEY()))||{};
 let timerStates=[];
 const grid=document.getElementById("subjectGrid");
 
-/* NEW: Load saved timer information */
+/*
+PERMANENT TIMER SYSTEM
+প্রতিটি চলমান টাইমারের endAt ফোনের localStorage-এ রাখা হয়।
+অ্যাপ বন্ধ বা রিস্টার্ট হলেও endAt অপরিবর্তিত থাকে।
+*/
+
 function loadTimerStorage(){
 try{
 return JSON.parse(localStorage.getItem(TIMER_STORAGE_KEY))||{};
 }catch(e){
 return {};
 }
+}
+
+function getRemainingTime(state){
+if(!state)return 0;
+
+if(!state.running){
+return Math.max(0,Number(state.remaining)||0);
+}
+
+/* নতুন টাইমার: endAt দিয়ে হিসাব */
+if(state.endAt){
+return Math.max(0,(state.endAt-Date.now())/1000);
+}
+
+/* পুরোনো সংরক্ষিত টাইমারের সঙ্গে সামঞ্জস্য */
+if(state.lastStartedAt){
+return Math.max(0,(state.remaining-(Date.now()-state.lastStartedAt)/1000));
+}
+
+return Math.max(0,Number(state.remaining)||0);
 }
 
 function saveTimerStorage(){
@@ -389,11 +412,15 @@ subjects.forEach((subject,i)=>{
 const state=timerStates[i];
 if(!state)return;
 
+let remaining=getRemainingTime(state);
+
 data[subject.name]={
 duration:state.duration,
-remaining:state.remaining,
+remaining:remaining,
 running:state.running,
-lastStartedAt:state.lastStartedAt||0
+endAt:state.running?(state.endAt||Date.now()+remaining*1000):0,
+lastStartedAt:state.lastStartedAt||0,
+savedAt:Date.now()
 };
 });
 
@@ -403,18 +430,8 @@ console.warn("Timer save failed:",e);
 }
 }
 
-/* Calculate actual remaining time using real timestamp */
-function getRemainingTime(state){
-if(!state)return 0;
-
-if(!state.running)return Math.max(0,state.remaining);
-
-const elapsed=(Date.now()-state.lastStartedAt)/1000;
-return Math.max(0,state.remaining-elapsed);
-}
-
 function formatTime(s){
-s=Math.ceil(s);
+s=Math.ceil(Math.max(0,s));
 return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,"0")).join(":");
 }
 
@@ -459,27 +476,37 @@ card.querySelector(".subject-name").textContent=s.name;
 card.querySelector(".subject-subtitle").textContent=s.subtitle;
 grid.appendChild(card);
 
-/* Restore previous timer state */
 const old=storedTimers[s.name];
 
 let state={
 remaining:done?0:s.duration,
 duration:s.duration,
 running:false,
-lastStartedAt:0
+lastStartedAt:0,
+endAt:0
 };
 
 if(old && old.duration===s.duration && !done){
+
 state.remaining=Math.max(0,Math.min(s.duration,Number(old.remaining)||0));
 state.running=!!old.running;
 state.lastStartedAt=Number(old.lastStartedAt)||0;
+state.endAt=Number(old.endAt)||0;
 
 if(state.running){
+
+/* নতুন endAt থাকলে সেটিই ব্যবহার হবে */
+if(!state.endAt && state.lastStartedAt){
+state.endAt=state.lastStartedAt+state.remaining*1000;
+}
+
 state.remaining=getRemainingTime(state);
 
 if(state.remaining<=0){
 state.remaining=0;
 state.running=false;
+state.endAt=0;
+state.lastStartedAt=0;
 done=true;
 savedData[i]=true;
 }
@@ -489,6 +516,8 @@ savedData[i]=true;
 if(done){
 state.remaining=0;
 state.running=false;
+state.endAt=0;
+state.lastStartedAt=0;
 }
 
 timerStates[i]=state;
@@ -512,14 +541,15 @@ let t=document.getElementById("timer"+i);
 let f=document.getElementById("fill"+i);
 let p=document.getElementById("percent"+i);
 let c=document.getElementById("check"+i);
+
 if(!s||!t||!f||!p||!c)return;
 
 const remaining=getRemainingTime(s);
-
 t.textContent=formatTime(remaining);
 
 let v=c.checked?100:(s.duration-remaining)/s.duration*100;
 v=Math.max(0,Math.min(100,v));
+
 f.style.width=v+"%";
 p.textContent=Math.round(v)+"% Complete";
 }
@@ -527,12 +557,17 @@ p.textContent=Math.round(v)+"% Complete";
 function startTimer(i){
 let s=timerStates[i];
 let c=document.getElementById("check"+i);
+
 if(!s||!c||c.checked||getRemainingTime(s)<=0)return;
 
 if(!s.running){
+
 s.remaining=getRemainingTime(s);
 s.lastStartedAt=Date.now();
+s.endAt=Date.now()+s.remaining*1000;
 s.running=true;
+
+/* Start চাপার সঙ্গে সঙ্গেই স্থায়ীভাবে সেভ */
 saveTimerStorage();
 renderTimer(i);
 }
@@ -543,9 +578,12 @@ let s=timerStates[i];
 if(!s)return;
 
 if(s.running){
+
 s.remaining=getRemainingTime(s);
 s.running=false;
 s.lastStartedAt=0;
+s.endAt=0;
+
 saveTimerStorage();
 renderTimer(i);
 }
@@ -558,6 +596,7 @@ if(!s)return;
 s.running=false;
 s.remaining=s.duration;
 s.lastStartedAt=0;
+s.endAt=0;
 
 let c=document.getElementById("check"+i);
 c.checked=false;
@@ -577,6 +616,7 @@ if(!s)return;
 
 s.running=false;
 s.lastStartedAt=0;
+s.endAt=0;
 s.remaining=v?0:s.duration;
 
 document.getElementById("doneBox"+i).classList.toggle("completed",v);
@@ -588,7 +628,8 @@ updateProgress();
 renderHistory();
 }
 
-/* NEW: Persistent real-time timer loop */
+/* TIMER LOOP */
+
 function timerLoop(){
 let completedAny=false;
 
@@ -596,12 +637,15 @@ timerStates.forEach((s,i)=>{
 if(!s)return;
 
 if(s.running){
+
 const remaining=getRemainingTime(s);
 
 if(remaining<=0){
+
 s.remaining=0;
 s.running=false;
 s.lastStartedAt=0;
+s.endAt=0;
 
 let c=document.getElementById("check"+i);
 
@@ -611,8 +655,8 @@ document.getElementById("doneBox"+i).classList.add("completed");
 }
 
 completedAny=true;
+
 }else{
-/* Update display without changing original start timestamp */
 renderTimer(i);
 }
 }
@@ -626,7 +670,8 @@ renderHistory();
 }
 }
 
-/* Save timer state when app is hidden or closed */
+/* APP BACKGROUND / CLOSE SAVE */
+
 document.addEventListener("visibilitychange",()=>{
 if(document.visibilityState==="hidden"){
 saveTimerStorage();
@@ -644,28 +689,40 @@ saveTimerStorage();
 saveDailyData();
 });
 
-/* Restore and synchronize timer when app returns */
-window.addEventListener("pageshow",()=>{
+/* APP REOPEN / RESTORE */
+
+function restoreRunningTimers(){
 let changed=false;
 
 timerStates.forEach((s,i)=>{
-if(!s||!s.running)return;
+if(!s)return;
 
-if(getRemainingTime(s)<=0){
+if(s.running){
+
+const remaining=getRemainingTime(s);
+
+if(remaining<=0){
+
 s.remaining=0;
 s.running=false;
 s.lastStartedAt=0;
+s.endAt=0;
 
 let c=document.getElementById("check"+i);
+
 if(c){
 c.checked=true;
 document.getElementById("doneBox"+i).classList.add("completed");
 }
 
 changed=true;
-}
 
+}else{
+/* আসল শেষ হওয়ার সময় অক্ষুণ্ণ থাকবে */
+s.remaining=remaining;
 renderTimer(i);
+}
+}
 });
 
 if(changed){
@@ -673,6 +730,14 @@ saveDailyData();
 saveTimerStorage();
 updateProgress();
 renderHistory();
+}
+}
+
+window.addEventListener("pageshow",restoreRunningTimers);
+
+document.addEventListener("visibilitychange",()=>{
+if(document.visibilityState==="visible"){
+restoreRunningTimers();
 }
 });
 
