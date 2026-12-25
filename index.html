@@ -14,27 +14,9 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-min-height:100vh;background:#050D1C;color:#F1F8FF;
-font-family:Arial,sans-serif;padding:15px 12px 105px;
-overflow-x:hidden;isolation:isolate;
-}
-body::before{
-content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-background:
-radial-gradient(ellipse at 10% 12%,#1458A855,transparent 35%),
-radial-gradient(ellipse at 90% 28%,#8427B955,transparent 34%),
-radial-gradient(ellipse at 48% 75%,#007F9F40,transparent 38%),
-linear-gradient(145deg,#030914,#09182D 45%,#080E21 75%,#031321);
-background-size:160% 160%;
-animation:bgShift 18s ease-in-out infinite alternate;
-}
-body::after{
-content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
-background:radial-gradient(circle at 15% 20%,#1A9DFF30,transparent 12%),
-radial-gradient(circle at 82% 15%,#B45BFF28,transparent 13%);
-filter:blur(25px);animation:orbFloat 16s ease-in-out infinite alternate;
-}
+body{min-height:100vh;background:#050D1C;color:#F1F8FF;font-family:Arial,sans-serif;padding:15px 12px 105px;overflow-x:hidden;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 10% 12%,#1458A855,transparent 35%),radial-gradient(ellipse at 90% 28%,#8427B955,transparent 34%),radial-gradient(ellipse at 48% 75%,#007F9F40,transparent 38%),linear-gradient(145deg,#030914,#09182D 45%,#080E21 75%,#031321);background-size:160% 160%;animation:bgShift 18s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 20%,#1A9DFF30,transparent 12%),radial-gradient(circle at 82% 15%,#B45BFF28,transparent 13%);filter:blur(25px);animation:orbFloat 16s ease-in-out infinite alternate}
 @keyframes bgShift{to{background-position:100% 100%}}
 @keyframes orbFloat{to{transform:translate(2%,-2%) scale(1.08)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
@@ -44,12 +26,7 @@ filter:blur(25px);animation:orbFloat 16s ease-in-out infinite alternate;
 @keyframes float{50%{transform:translateY(-5px)}}
 
 /* SPLASH */
-#appSplash{
-position:fixed;inset:0;z-index:99999;display:flex;
-align-items:center;justify-content:center;flex-direction:column;
-background:radial-gradient(ellipse at 50% 40%,#164E82,#0A1B35 42%,#030914);
-transition:opacity .7s,visibility .7s;
-}
+#appSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,#164E82,#0A1B35 42%,#030914);transition:opacity .7s,visibility .7s}
 #appSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
 .splash-orb{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(75px);opacity:.25}
 .orb-one{background:#00BFFF;top:15%;left:-100px}
@@ -71,11 +48,7 @@ transition:opacity .7s,visibility .7s;
 .splash-version{position:absolute;bottom:28px;font-size:9px;letter-spacing:2px;color:#567A9E}
 
 /* HEADER */
-header{
-text-align:center;padding:23px 12px;margin:5px 0 20px;border-radius:25px;
-background:radial-gradient(ellipse at 50% 0%,#087ACB70,transparent 60%),linear-gradient(145deg,#102F55,#07172D 55%,#03101F);
-border:1px solid #258FEA80;box-shadow:0 12px 35px #007BFF25;
-}
+header{text-align:center;padding:23px 12px;margin:5px 0 20px;border-radius:25px;background:radial-gradient(ellipse at 50% 0%,#087ACB70,transparent 60%),linear-gradient(145deg,#102F55,#07172D 55%,#03101F);border:1px solid #258FEA80;box-shadow:0 12px 35px #007BFF25}
 .header-tag{display:inline-block;background:#164B79;border:1px solid #40CFFF;color:#85E7FF;padding:8px 15px;border-radius:30px;font-size:9px;letter-spacing:2px;margin-bottom:13px}
 header h1{color:#70E4FF;font-size:clamp(22px,6vw,30px);font-weight:900;letter-spacing:1.5px}
 header p{color:#A9C9E8;margin-top:10px;font-size:10px;letter-spacing:1.5px}
@@ -83,12 +56,7 @@ header p{color:#A9C9E8;margin-top:10px;font-size:10px;letter-spacing:1.5px}
 /* PAGES */
 .page{display:none;animation:fadeUp .4s ease}
 .page.active{display:block}
-
-.welcome-card{
-padding:23px 18px;border-radius:24px;margin-bottom:16px;
-background:linear-gradient(125deg,#123B63,#102443 55%,#302052);
-border:1px solid #4CAEFF;box-shadow:0 12px 30px #0066CC22;
-}
+.welcome-card{padding:23px 18px;border-radius:24px;margin-bottom:16px;background:linear-gradient(125deg,#123B63,#102443 55%,#302052);border:1px solid #4CAEFF;box-shadow:0 12px 30px #0066CC22}
 .welcome-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .welcome-label{color:#9BCFFF;font-size:10px;letter-spacing:2px}
 .welcome-chip{font-size:9px;color:#9DFFE1;background:#0D5B50;border:1px solid #40DDB0;padding:7px 10px;border-radius:20px}
@@ -98,7 +66,6 @@ border:1px solid #4CAEFF;box-shadow:0 12px 30px #0066CC22;
 .welcome-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
 .welcome-bottom span{font-size:9px;letter-spacing:1.5px;color:#8DDFFF}
 .welcome-symbol{font-size:34px;animation:float 3s infinite}
-
 .time-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
 .time-card{padding:17px 12px;border-radius:19px;background:linear-gradient(145deg,#102D50,#0B1D36);border:1px solid #368FD0}
 .time-card.date-card{background:linear-gradient(145deg,#30214D,#1D1A3B);border-color:#A77BE6}
@@ -106,12 +73,7 @@ border:1px solid #4CAEFF;box-shadow:0 12px 30px #0066CC22;
 .time-card h2{font-size:clamp(16px,4.5vw,21px);margin-top:12px;color:#68DFFF;white-space:nowrap}
 .date-card h2{color:#D4B3FF}
 .time-icon{font-size:20px;margin-bottom:10px}
-
-.exam-box{
-background:linear-gradient(145deg,#34234D,#251A42,#43265D);
-border:1.5px solid #B78AFF;border-radius:25px;
-padding:24px 12px;text-align:center;animation:glow 4s infinite;
-}
+.exam-box{background:linear-gradient(145deg,#34234D,#251A42,#43265D);border:1.5px solid #B78AFF;border-radius:25px;padding:24px 12px;text-align:center;animation:glow 4s infinite}
 .exam-box h2{color:#E0BDFF;font-size:19px}
 .exam-box p{color:#D4BCEB;margin:13px 0 20px;font-size:11px}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
@@ -119,7 +81,6 @@ padding:24px 12px;text-align:center;animation:glow 4s infinite;
 .count h1{color:#D8B4FF;font-size:clamp(19px,5vw,25px)}
 .count small{display:block;color:#D0B8E8;margin-top:8px;font-size:8px}
 .message{color:#FFD68A;margin-top:19px;font-size:11px;font-weight:bold}
-
 .section-heading{display:flex;align-items:center;gap:9px;margin:25px 0 13px}
 .section-heading h2{font-size:17px;color:#7FE9FF}
 .performance-card{display:flex;align-items:center;justify-content:space-around;gap:12px;padding:20px 13px;border-radius:22px;background:linear-gradient(145deg,#123F36,#0D302B,#185244);border:1px solid #4EE0A5}
@@ -178,11 +139,7 @@ padding:24px 12px;text-align:center;animation:glow 4s infinite;
 .history-item strong{color:#69E8B8}
 
 /* PERIODIC TABLE */
-.lab-hero{
-padding:21px 16px;border-radius:22px;
-background:linear-gradient(140deg,#103E63,#18264D,#352052);
-border:1px solid #49CFFF;margin-bottom:15px;
-}
+.lab-hero{padding:21px 16px;border-radius:22px;background:linear-gradient(140deg,#103E63,#18264D,#352052);border:1px solid #49CFFF;margin-bottom:15px}
 .lab-hero h2{color:#7DEBFF;font-size:22px}
 .lab-hero p{font-size:11px;color:#C0D8F0;line-height:1.8;margin-top:8px}
 .lab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
@@ -190,21 +147,13 @@ border:1px solid #49CFFF;margin-bottom:15px;
 .lab-stat strong{display:block;color:#75E7FF;font-size:20px}
 .lab-stat small{color:#AFCDE5;font-size:9px}
 .search-box{margin:13px 0}
-.search-box input{
-width:100%;padding:14px;border:1px solid #3C91C4;
-border-radius:12px;background:#0B2038;color:white;font-size:14px;outline:none;
-}
+.search-box input{width:100%;padding:14px;border:1px solid #3C91C4;border-radius:12px;background:#0B2038;color:white;font-size:14px;outline:none}
 .search-box input:focus{border-color:#65E7FF;box-shadow:0 0 15px #00BFFF35}
 .filter-row{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
 .filter-btn{white-space:nowrap;background:#132B46;color:#BBD5EA;border:1px solid #3B6284;border-radius:20px;padding:9px 13px;font-size:10px}
 .filter-btn.active{background:#087CAF;color:white;border-color:#62DEFF}
 .element-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.element{
-min-width:0;min-height:92px;padding:7px 3px;border-radius:11px;
-text-align:center;border:1px solid #4C8DAE;
-background:linear-gradient(145deg,#164C6B,#102A49);
-cursor:pointer;position:relative;overflow:hidden;
-}
+.element{min-width:0;min-height:92px;padding:7px 3px;border-radius:11px;text-align:center;border:1px solid #4C8DAE;background:linear-gradient(145deg,#164C6B,#102A49);cursor:pointer;position:relative;overflow:hidden}
 .element:active{transform:scale(.96)}
 .element .atomic-number{font-size:9px;color:#B7D7EB;display:block;text-align:left;padding-left:3px}
 .element .symbol{font-size:23px;font-weight:900;color:#7DEBFF;display:block;margin:2px}
@@ -220,56 +169,58 @@ cursor:pointer;position:relative;overflow:hidden;
 .element.post{background:linear-gradient(145deg,#38556B,#1A3045);border-color:#A4C8DF}
 .element.lanthanide{background:linear-gradient(145deg,#63452E,#392D29);border-color:#E4B889}
 .element.actinide{background:linear-gradient(145deg,#6A354A,#3A263F);border-color:#E49AB9}
-.element-detail{
-margin-top:17px;padding:17px;border-radius:19px;
-background:linear-gradient(145deg,#122F50,#182043,#30214A);
-border:1px solid #5BCFFF;display:none;overflow:hidden;
-}
+.element-detail{margin-top:17px;padding:17px;border-radius:19px;background:linear-gradient(145deg,#122F50,#182043,#30214A);border:1px solid #5BCFFF;display:none;overflow:hidden}
 .element-detail h2{color:#8BEAFF;font-size:21px}
 .detail-symbol{font-size:65px;font-weight:900;color:#70E5FF;text-align:center;margin:10px}
 .detail-data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
 .detail-item{padding:11px;background:#071A30;border:1px solid #315779;border-radius:10px}
 .detail-item small{display:block;color:#A9C6DE;font-size:9px}
 .detail-item strong{display:block;color:#83E6FF;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
-.detail-close{width:100%;margin-top:15px;background:#255B83}
-.atom-area{margin-top:16px;background:#071629;border:1px solid #28658E;border-radius:15px;padding:15px;text-align:center}
-.atom-area h3{color:#8DEAFF;font-size:14px}
-.atom-model{position:relative;width:230px;height:230px;margin:12px auto;display:flex;align-items:center;justify-content:center}
-.nucleus{
-width:23px;height:23px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFF,#FF6A87 35%,#D52D57);
-box-shadow:0 0 22px #FF487A;z-index:5;
-}
-.shell{
-position:absolute;border:1px solid #56DFFF8A;border-radius:50%;
-left:50%;top:50%;transform:translate(-50%,-50%);
-animation:rotate 7s linear infinite;
-}
-.shell:nth-child(even){animation-direction:reverse}
-.electron{
-position:absolute;width:7px;height:7px;background:#65EFFF;
-border-radius:50%;box-shadow:0 0 10px #00DFFF;
-left:50%;top:-4px;transform:translateX(-50%);
-}
-.atom-note{font-size:10px;color:#AACCE6;line-height:1.7}
-.configuration{font-size:12px;color:#8FEAFF;line-height:1.9;overflow-wrap:anywhere;margin-top:10px}
+.detail-close{width:100%;margin-top:15px;padding:11px;border:1px solid #5BCFFF;border-radius:8px;background:#255B83;color:white;font-size:13px}
+
+/* NEW FUTURISTIC ATOM */
+.atom-area{margin-top:16px;background:linear-gradient(145deg,#06182D,#091D36,#10152E);border:1px solid #35CFFF;border-radius:20px;padding:17px 10px;text-align:center;overflow:hidden;box-shadow:0 0 25px #00BFFF18,inset 0 0 25px #007CBA12}
+.atom-area h3{color:#8DEAFF;font-size:19px;margin-bottom:10px;text-shadow:0 0 12px #00CFFF}
+.atom-model{position:relative;width:290px;height:290px;max-width:100%;margin:15px auto;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;perspective:700px;--atom-zoom:1;transform:scale(var(--atom-zoom))}
+.atom-model.rotating{animation:atomTurn 14s linear infinite}
+@keyframes atomTurn{from{transform:scale(var(--atom-zoom)) rotateY(0deg)}to{transform:scale(var(--atom-zoom)) rotateY(360deg)}}
+.atom-model.paused,.atom-model.paused .electron-layer{animation-play-state:paused!important}
+.atom-model.rotation-off{animation:none!important}
+.nucleus{position:absolute;width:35px;height:35px;border-radius:50%;z-index:10;background:radial-gradient(circle at 30% 25%,#FFFFFF,#FF9BAF 22%,#FF416F 55%,#A90043);box-shadow:0 0 15px #FF397A,0 0 35px #FF397A90,0 0 60px #FF397A40;animation:nucleusPulse 2s ease-in-out infinite}
+@keyframes nucleusPulse{50%{box-shadow:0 0 25px #FF397A,0 0 48px #FF397A,0 0 75px #FF397A55}}
+.nucleus::before{content:"";position:absolute;inset:5px;border:1px solid #FFFFFF80;border-radius:50%}
+.shell{position:absolute;left:50%;top:50%;border:1px solid #48DFFF80;border-radius:50%;transform:translate(-50%,-50%) rotateX(var(--tilt)) rotateY(var(--yaw));transform-style:preserve-3d;box-shadow:0 0 8px #00CFFF13}
+.shell:nth-child(even){border-color:#9C83FF85}
+.electron-layer{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;animation:electronSpin var(--speed) linear infinite}
+@keyframes electronSpin{from{transform:rotateZ(0deg)}to{transform:rotateZ(360deg)}}
+.electron{position:absolute;width:8px;height:8px;border-radius:50%;left:50%;top:50%;margin:-4px;background:radial-gradient(circle at 30% 25%,#FFFFFF,#78F7FF 35%,#00BCEB);box-shadow:0 0 8px #00E5FF,0 0 18px #00BFFF;transform:rotate(var(--angle)) translateY(calc(-1 * var(--radius)))}
+.shell:nth-child(odd) .electron{background:radial-gradient(circle at 30% 25%,#FFFFFF,#B9A0FF 35%,#8064FF);box-shadow:0 0 9px #9B70FF,0 0 18px #845EFF}
+.atom-model.flat .shell{transform:translate(-50%,-50%) rotateX(0deg) rotateY(0deg)}
+.atom-model.flat{perspective:none}
+.atom-model.flat .electron{background:#65EFFF;box-shadow:0 0 10px #00DFFF,0 0 20px #00BFFF}
+.atom-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 2px}
+.atom-controls button{padding:11px 3px;border-radius:10px;border:1px solid #38BDEB;background:linear-gradient(145deg,#123D63,#102849);color:#9CEFFF;font-size:10px;font-weight:900}
+.atom-controls button:active{transform:scale(.94);background:#087CA9}
+.atom-zoom-info{font-size:9px;color:#80CDE9;margin:5px 0 12px}
+.atom-note{font-size:10px;color:#AACCE6;line-height:1.8}
+.configuration{font-size:12px;color:#8FEAFF;line-height:2;overflow-wrap:anywhere;margin-top:15px;padding:8px}
+.configuration strong{color:#75E8FF;font-size:14px}
 
 /* NAV */
-.bottom-nav{
-position:fixed;bottom:0;left:0;right:0;z-index:1000;
-padding:10px 9px calc(10px + env(safe-area-inset-bottom));
-background:#071426F2;backdrop-filter:blur(18px);
-border-top:1px solid #28618D;display:flex;justify-content:center;gap:7px;
-box-shadow:0 -8px 25px #0005;
-}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:1000;padding:10px 9px calc(10px + env(safe-area-inset-bottom));background:#071426F2;backdrop-filter:blur(18px);border-top:1px solid #28618D;display:flex;justify-content:center;gap:7px;box-shadow:0 -8px 25px #0005}
 .nav-btn{flex:1;max-width:130px;border:1px solid #294D70;border-radius:13px;background:#10233D;color:#8EABC8;padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:bold}
 .nav-btn .nav-icon{font-size:19px}
 .nav-btn.active{color:#8BEAFF;background:linear-gradient(145deg,#124A73,#142C50);border-color:#43CFFF}
 footer{text-align:center;color:#8DB8D9;font-size:10px;padding:30px 0 15px;line-height:2;letter-spacing:1px}
+
 @media(max-width:340px){
-.subject-grid{gap:7px}.subject-card{padding:10px 6px}
-.subject-name{font-size:14px}.timer-buttons button{font-size:9px}
+.subject-grid{gap:7px}
+.subject-card{padding:10px 6px}
+.subject-name{font-size:14px}
+.timer-buttons button{font-size:9px}
 .element-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.atom-model{width:200px;height:200px}
+.atom-model{width:245px;height:245px}
+.atom-controls button{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
@@ -279,10 +230,13 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:30px 0 15px;line-h
 
 <body>
 
+<!-- SPLASH -->
 <div id="appSplash">
-<div class="splash-orb orb-one"></div><div class="splash-orb orb-two"></div>
+<div class="splash-orb orb-one"></div>
+<div class="splash-orb orb-two"></div>
 <div class="splash-logo-wrap">
-<div class="splash-ring"></div><div class="splash-ring two"></div>
+<div class="splash-ring"></div>
+<div class="splash-ring two"></div>
 <div class="splash-logo">D</div>
 </div>
 <div class="splash-title">DAKHIL EXAM-2027</div>
@@ -305,6 +259,7 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:30px 0 15px;line-h
 
 <!-- HOME -->
 <main id="homePage" class="page active">
+
 <section class="welcome-card">
 <div class="welcome-top">
 <div class="welcome-label">✦ YOUR PERSONAL DASHBOARD</div>
@@ -320,11 +275,13 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:30px 0 15px;line-h
 
 <section class="time-grid">
 <div class="time-card">
-<div class="time-icon">◷</div><small>LIVE TIME</small>
+<div class="time-icon">◷</div>
+<small>LIVE TIME</small>
 <h2 id="clock">00:00:00</h2>
 </div>
 <div class="time-card date-card">
-<div class="time-icon">▣</div><small>TODAY'S DATE</small>
+<div class="time-icon">▣</div>
+<small>TODAY'S DATE</small>
 <h2 id="today">Loading...</h2>
 </div>
 </section>
@@ -342,6 +299,7 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:30px 0 15px;line-h
 </section>
 
 <div class="section-heading"><span>◉</span><h2>TODAY'S PERFORMANCE</h2></div>
+
 <section class="performance-card">
 <div class="circle-progress" id="dailyCircle" style="--progress:0%">
 <div class="circle-inner"><strong id="percent">0%</strong><small>COMPLETED</small></div>
@@ -365,9 +323,12 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:30px 0 15px;line-h
 </section>
 
 <div class="dashboard-note">
-<div>✦</div><strong>YOUR FUTURE IS CREATED TODAY</strong>
-One focused study session at a time.<br>Stay consistent • Stay determined • Keep growing
+<div>✦</div>
+<strong>YOUR FUTURE IS CREATED TODAY</strong>
+One focused study session at a time.<br>
+Stay consistent • Stay determined • Keep growing
 </div>
+
 <footer>DAKHIL EXAM-2027<br>MY PERSONAL STUDY DASHBOARD<br>DEVELOPED BY XAHID ISLAM</footer>
 </main>
 
@@ -377,16 +338,20 @@ One focused study session at a time.<br>Stay consistent • Stay determined • 
 <h2 class="subject-title">📚 MY SUBJECTS</h2>
 <button class="add-btn" onclick="addSubject()">＋ ADD SUBJECT</button>
 </div>
+
 <div class="subject-grid" id="subjectGrid"></div>
+
 <section class="history-box">
 <h3>📅 TODAY'S STUDY HISTORY</h3>
 <div id="historyList"></div>
 </section>
+
 <footer>DAKHIL EXAM-2027<br>DEVELOPED BY XAHID ISLAM</footer>
 </main>
 
 <!-- PERIODIC TABLE -->
 <main id="periodicPage" class="page">
+
 <section class="lab-hero">
 <h2>⚛ PERIODIC TABLE</h2>
 <p>Explore all 118 chemical elements. Search by element name, Bengali name, symbol or atomic number.</p>
@@ -419,6 +384,7 @@ One focused study session at a time.<br>Stay consistent • Stay determined • 
 <footer>SCIENCE LAB • PERIODIC TABLE<br>118 ELEMENTS • DEVELOPED BY XAHID ISLAM</footer>
 </main>
 
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
 <button class="nav-btn active" id="homeNav" onclick="showPage('home')"><span class="nav-icon">⌂</span>HOME</button>
 <button class="nav-btn" id="subjectsNav" onclick="showPage('subjects')"><span class="nav-icon">▤</span>SUBJECTS</button>
@@ -426,11 +392,15 @@ One focused study session at a time.<br>Stay consistent • Stay determined • 
 </nav>
 
 <script>
+
 /* SPLASH */
 window.addEventListener("load",()=>{
 setTimeout(()=>{
 const splash=document.getElementById("appSplash");
-if(splash){splash.classList.add("hide");setTimeout(()=>splash.remove(),750)}
+if(splash){
+splash.classList.add("hide");
+setTimeout(()=>splash.remove(),750);
+}
 },3200);
 });
 
@@ -454,7 +424,12 @@ document.getElementById("today").textContent=now.toLocaleDateString("en-GB",{day
 function updateCountdown(){
 const exam=new Date(2027,2,14,0,0,0);
 let diff=exam-new Date();
-if(diff<=0){document.getElementById("message").textContent="পরীক্ষার দিন এসে গেছে!";diff=0}
+
+if(diff<=0){
+document.getElementById("message").textContent="পরীক্ষার দিন এসে গেছে!";
+diff=0;
+}
+
 document.getElementById("days").textContent=Math.floor(diff/86400000);
 document.getElementById("hours").textContent=Math.floor(diff%86400000/3600000);
 document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
@@ -480,15 +455,19 @@ const TODAY_KEY=()=>{
 const d=new Date();
 return "dakhilDaily_"+[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 };
+
 const SUBJECTS_KEY="dakhilCustomSubjects_v1";
 let subjects=[...defaultSubjects];
+
 try{
 const custom=JSON.parse(localStorage.getItem(SUBJECTS_KEY))||[];
 subjects=subjects.concat(custom);
 }catch(e){}
 
 let savedData={};
-try{savedData=JSON.parse(localStorage.getItem(TODAY_KEY()))||{}}catch(e){}
+try{
+savedData=JSON.parse(localStorage.getItem(TODAY_KEY()))||{};
+}catch(e){}
 
 const timerStates=[];
 const grid=document.getElementById("subjectGrid");
@@ -507,16 +486,20 @@ subjects.forEach((subject,index)=>{
 const checkbox=document.getElementById("check"+index);
 data[index]=checkbox?checkbox.checked:false;
 });
-try{localStorage.setItem(TODAY_KEY(),JSON.stringify(data))}catch(e){}
+try{
+localStorage.setItem(TODAY_KEY(),JSON.stringify(data));
+}catch(e){}
 }
 
 function createCards(){
 grid.innerHTML="";
 timerStates.length=0;
+
 subjects.forEach((subject,index)=>{
 const completed=!!savedData[index];
 const card=document.createElement("div");
 card.className="subject-card";
+
 card.innerHTML=`
 <div class="subject-name"></div>
 <div class="subject-subtitle"></div>
@@ -533,67 +516,122 @@ card.innerHTML=`
 <input type="checkbox" id="check${index}" ${completed?"checked":""} onchange="toggleComplete(${index},this.checked)">
 <label for="check${index}">আজকের পড়া সম্পন্ন ✓</label>
 </div>`;
+
 card.querySelector(".subject-name").textContent=subject.name;
 card.querySelector(".subject-subtitle").textContent=subject.subtitle;
+
 grid.appendChild(card);
-timerStates[index]={remaining:completed?0:subject.duration,duration:subject.duration,running:false,lastTick:0};
+
+timerStates[index]={
+remaining:completed?0:subject.duration,
+duration:subject.duration,
+running:false,
+lastTick:0
+};
+
 renderTimer(index);
 });
+
 updateProgress();
 renderHistory();
 }
 
 function renderTimer(index){
-const state=timerStates[index];if(!state)return;
+const state=timerStates[index];
+if(!state)return;
+
 const timer=document.getElementById("timer"+index);
 const fill=document.getElementById("fill"+index);
 const percentText=document.getElementById("percent"+index);
 const checkbox=document.getElementById("check"+index);
+
 if(!timer||!fill||!percentText||!checkbox)return;
+
 timer.textContent=formatTime(state.remaining);
+
 let progress=(state.duration-state.remaining)/state.duration*100;
 if(checkbox.checked)progress=100;
+
 progress=Math.max(0,Math.min(100,progress));
+
 fill.style.width=progress+"%";
 percentText.textContent=Math.round(progress)+"% Complete";
 }
 
 function startTimer(index){
 const state=timerStates[index];
-if(!state||document.getElementById("check"+index).checked||state.remaining<=0)return;
-if(!state.running){state.running=true;state.lastTick=Date.now()}
+const checkbox=document.getElementById("check"+index);
+
+if(!state||!checkbox||checkbox.checked||state.remaining<=0)return;
+
+if(!state.running){
+state.running=true;
+state.lastTick=Date.now();
 }
-function pauseTimer(index){if(timerStates[index])timerStates[index].running=false}
+}
+
+function pauseTimer(index){
+if(timerStates[index])timerStates[index].running=false;
+}
+
 function resetTimer(index){
-const state=timerStates[index];if(!state)return;
-state.running=false;state.remaining=state.duration;
+const state=timerStates[index];
+if(!state)return;
+
+state.running=false;
+state.remaining=state.duration;
+
 document.getElementById("check"+index).checked=false;
 document.getElementById("doneBox"+index).classList.remove("completed");
-renderTimer(index);saveDailyData();updateProgress();renderHistory();
+
+renderTimer(index);
+saveDailyData();
+updateProgress();
+renderHistory();
 }
+
 function toggleComplete(index,checked){
-const state=timerStates[index];if(!state)return;
-state.running=false;state.remaining=checked?0:state.duration;
+const state=timerStates[index];
+if(!state)return;
+
+state.running=false;
+state.remaining=checked?0:state.duration;
+
 document.getElementById("doneBox"+index).classList.toggle("completed",checked);
-renderTimer(index);saveDailyData();updateProgress();renderHistory();
+
+renderTimer(index);
+saveDailyData();
+updateProgress();
+renderHistory();
 }
 
 function timerLoop(){
 const now=Date.now();
+
 timerStates.forEach((state,index)=>{
 if(!state||!state.running)return;
+
 const elapsed=(now-state.lastTick)/1000;
 state.lastTick=now;
+
 state.remaining=Math.max(0,state.remaining-elapsed);
+
 if(state.remaining<=0){
-state.remaining=0;state.running=false;
+state.remaining=0;
+state.running=false;
+
 const checkbox=document.getElementById("check"+index);
+
 if(checkbox){
 checkbox.checked=true;
 document.getElementById("doneBox"+index).classList.add("completed");
 }
-saveDailyData();updateProgress();renderHistory();
+
+saveDailyData();
+updateProgress();
+renderHistory();
 }
+
 renderTimer(index);
 });
 }
@@ -601,18 +639,24 @@ renderTimer(index);
 /* PROGRESS */
 function updateProgress(){
 let completed=0,timerProgress=0;
+
 subjects.forEach((subject,index)=>{
 const checkbox=document.getElementById("check"+index);
+
 if(checkbox&&checkbox.checked)completed++;
+
 const state=timerStates[index];
+
 if(state){
 const value=checkbox&&checkbox.checked?100:((state.duration-state.remaining)/state.duration)*100;
 timerProgress+=Math.max(0,Math.min(100,value));
 }
 });
+
 const total=subjects.length;
 const percent=total?Math.round(completed/total*100):0;
 const overall=total?Math.round(timerProgress/total):0;
+
 document.getElementById("total").textContent=total;
 document.getElementById("completed").textContent=completed;
 document.getElementById("remaining").textContent=total-completed;
@@ -620,27 +664,55 @@ document.getElementById("percent").textContent=percent+"%";
 document.getElementById("dailyCircle").style.setProperty("--progress",percent+"%");
 document.getElementById("overallPercent").textContent=overall+"%";
 document.getElementById("overallFill").style.width=overall+"%";
-document.getElementById("performanceTitle").textContent=percent===100?"Excellent Work!":percent>=50?"Great Progress!":"Keep Going!";
-document.getElementById("performanceText").textContent=percent===100?"All today's subjects are completed. Amazing work!":percent>=50?"You are making good progress. Keep it up!":"Complete your daily targets one by one. You can do it!";
-document.getElementById("overallCaption").textContent=overall+"% of your combined subject study targets completed today.";
+
+document.getElementById("performanceTitle").textContent=
+percent===100?"Excellent Work!":percent>=50?"Great Progress!":"Keep Going!";
+
+document.getElementById("performanceText").textContent=
+percent===100?"All today's subjects are completed. Amazing work!":
+percent>=50?"You are making good progress. Keep it up!":
+"Complete your daily targets one by one. You can do it!";
+
+document.getElementById("overallCaption").textContent=
+overall+"% of your combined subject study targets completed today.";
 }
 
 /* ADD SUBJECT */
 function addSubject(){
 const name=prompt("নতুন বিষয়ের নাম লিখুন:");
 if(!name||!name.trim())return;
+
 const cleanName=name.trim();
+
 if(subjects.some(s=>s.name.toLowerCase()===cleanName.toLowerCase())){
-alert("এই বিষয়টি আগে থেকেই আছে!");return;
+alert("এই বিষয়টি আগে থেকেই আছে!");
+return;
 }
+
 const durationInput=prompt("দৈনিক পড়ার সময় মিনিটে লিখুন:","60");
 if(durationInput===null)return;
+
 const minutes=Number(durationInput);
-if(!Number.isFinite(minutes)||minutes<=0||minutes>1440){alert("সঠিক সময় লিখুন।");return}
-subjects.push({name:cleanName,subtitle:"Custom Subject",duration:Math.round(minutes*60)});
+
+if(!Number.isFinite(minutes)||minutes<=0||minutes>1440){
+alert("সঠিক সময় লিখুন।");
+return;
+}
+
+subjects.push({
+name:cleanName,
+subtitle:"Custom Subject",
+duration:Math.round(minutes*60)
+});
+
 const custom=subjects.slice(defaultSubjects.length);
-try{localStorage.setItem(SUBJECTS_KEY,JSON.stringify(custom))}catch(e){}
+
+try{
+localStorage.setItem(SUBJECTS_KEY,JSON.stringify(custom));
+}catch(e){}
+
 savedData[subjects.length-1]=false;
+
 createCards();
 alert("নতুন বিষয় যোগ হয়েছে!");
 }
@@ -649,12 +721,18 @@ alert("নতুন বিষয় যোগ হয়েছে!");
 function renderHistory(){
 const history=document.getElementById("historyList");
 if(!history)return;
+
 let completed=0;
+
 subjects.forEach((subject,index)=>{
 const checkbox=document.getElementById("check"+index);
 if(checkbox&&checkbox.checked)completed++;
 });
-const date=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+
+const date=new Date().toLocaleDateString("en-GB",{
+day:"2-digit",month:"short",year:"numeric"
+});
+
 history.innerHTML=`
 <div class="history-item"><span>📅 ${date}</span><strong>আজকের হিসাব</strong></div>
 <div class="history-item"><span>মোট বিষয়</span><strong>${subjects.length}</strong></div>
@@ -662,9 +740,7 @@ history.innerHTML=`
 <div class="history-item"><span>বাকি বিষয়</span><strong>${subjects.length-completed}</strong></div>`;
 }
 
-/* 118 ELEMENTS DATABASE
-name | Bengali | Symbol | Mass | Category
-*/
+/* 118 ELEMENTS DATABASE */
 const rawElements=`
 Hydrogen|হাইড্রোজেন|H|1.008|nonmetal
 Helium|হিলিয়াম|He|4.0026|noble
@@ -791,21 +867,7 @@ const [name,bn,symbol,mass,category]=line.split("|");
 return {number:i+1,name,bn,symbol,mass,category};
 });
 
-/* ELECTRON SHELL DISTRIBUTION */
-function shellDistribution(z){
-const capacities=[2,8,18,32,32,18,8];
-const shells=[];
-let remaining=z;
-for(const capacity of capacities){
-const count=Math.min(remaining,capacity);
-shells.push(count);
-remaining-=count;
-if(remaining<=0)break;
-}
-return shells;
-}
-
-/* ORBITAL ELECTRON CONFIGURATION */
+/* ORBITAL ORDER */
 const orbitals=[
 ["1s",2],["2s",2],["2p",6],["3s",2],["3p",6],
 ["4s",2],["3d",10],["4p",6],["5s",2],["4d",10],
@@ -813,6 +875,7 @@ const orbitals=[
 ["7s",2],["5f",14],["6d",10],["7p",6]
 ];
 
+/* EXCEPTIONAL CONFIGURATIONS */
 const exceptions={
 24:"[Ar] 3d⁵ 4s¹",
 29:"[Ar] 3d¹⁰ 4s¹",
@@ -841,18 +904,46 @@ const exceptions={
 
 function electronConfiguration(z){
 if(exceptions[z])return exceptions[z];
-let remaining=z,parts=[];
+
+let remaining=z;
+let parts=[];
+
 for(const [orbital,capacity] of orbitals){
 if(remaining<=0)break;
 const n=Math.min(remaining,capacity);
 parts.push(orbital+"<sup>"+n+"</sup>");
 remaining-=n;
 }
+
 return parts.join(" ");
+}
+
+/* SHELL DISTRIBUTION */
+function shellDistribution(z){
+
+const shells=[0,0,0,0,0,0,0];
+
+for(const [orbital,capacity] of orbitals){
+
+if(z<=0)break;
+
+const shellNumber=parseInt(orbital[0]);
+const count=Math.min(z,capacity);
+
+shells[shellNumber-1]+=count;
+z-=count;
+}
+
+while(shells.length&&shells[shells.length-1]===0){
+shells.pop();
+}
+
+return shells;
 }
 
 /* FILTER */
 let currentFilter="all";
+
 function setFilter(filter,button){
 currentFilter=filter;
 document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
@@ -861,82 +952,301 @@ renderElements();
 }
 
 function renderElements(){
+
 const query=document.getElementById("elementSearch").value.trim().toLowerCase();
 const box=document.getElementById("elementGrid");
+
 box.innerHTML="";
+
 const found=elements.filter(e=>{
-const matches=e.name.toLowerCase().includes(query)||
-e.bn.includes(query)||e.symbol.toLowerCase().includes(query)||
+const matches=
+e.name.toLowerCase().includes(query)||
+e.bn.includes(query)||
+e.symbol.toLowerCase().includes(query)||
 String(e.number)===query;
+
 return matches&&(currentFilter==="all"||e.category===currentFilter);
 });
-document.getElementById("elementCount").textContent=found.length+" Elements Found";
+
+document.getElementById("elementCount").textContent=
+found.length+" Elements Found";
+
 found.forEach(e=>{
+
 const card=document.createElement("div");
 card.className="element "+e.category;
+
 card.innerHTML=`
 <span class="atomic-number">${e.number}</span>
 <span class="symbol">${e.symbol}</span>
 <span class="element-name"></span>
 <span class="element-bn"></span>`;
+
 card.querySelector(".element-name").textContent=e.name;
 card.querySelector(".element-bn").textContent=e.bn;
+
 card.onclick=()=>showElement(e.number);
+
 box.appendChild(card);
 });
+
 }
 
-/* ATOM MODEL */
+/* FUTURISTIC 3D ATOM ENGINE */
+
+let atomZoom=1;
+let atomPaused=false;
+let atom3D=true;
+let atomRotating=true;
+
+/* GENERATE ATOM */
+
 function makeAtom(shells){
+
 let html='<div class="nucleus"></div>';
-const radii=[35,53,70,87,103,116,125];
+
+const radii=[35,51,67,83,99,115,130];
+
 shells.forEach((count,index)=>{
-const size=radii[index]*2;
-html+=`<div class="shell" style="width:${size}px;height:${size}px;animation-duration:${5+index*2}s">`;
+
+const radius=radii[index];
+const size=radius*2;
+
+const tilt=(index*37+20)%75;
+const yaw=(index*53+15)%90;
+
+html+=`
+<div class="shell"
+style="
+width:${size}px;
+height:${size}px;
+--tilt:${tilt}deg;
+--yaw:${yaw}deg;
+">
+<div class="electron-layer"
+style="--speed:${Math.max(2.5,8+index*1.7)}s">
+`;
+
 for(let i=0;i<count;i++){
+
 const angle=(360/count)*i;
-html+=`<span class="electron" style="transform:rotate(${angle}deg) translateY(-${radii[index]}px)"></span>`;
+
+html+=`
+<span class="electron"
+style="
+--angle:${angle}deg;
+--radius:${radius}px;
+">
+</span>
+`;
 }
-html+='</div>';
+
+html+=`
+</div>
+</div>
+`;
 });
+
 return html;
 }
 
-/* ELEMENT DETAIL */
+/* ATOM CONTROLS */
+
+function getAtom(){
+return document.getElementById("atomModel");
+}
+
+function toggleAtomPlay(){
+
+const atom=getAtom();
+if(!atom)return;
+
+atomPaused=!atomPaused;
+atom.classList.toggle("paused",atomPaused);
+
+document.getElementById("atomPlayBtn").textContent=
+atomPaused?"▶ PLAY":"Ⅱ PAUSE";
+}
+
+function toggleAtomRotation(){
+
+const atom=getAtom();
+if(!atom)return;
+
+atomRotating=!atomRotating;
+
+atom.classList.toggle("rotation-off",!atomRotating);
+
+document.getElementById("atomRotateBtn").textContent=
+atomRotating?"⟳ ROTATE ON":"⟳ ROTATE OFF";
+}
+
+function toggleAtomView(){
+
+const atom=getAtom();
+if(!atom)return;
+
+atom3D=!atom3D;
+
+atom.classList.toggle("flat",!atom3D);
+
+document.getElementById("atomViewBtn").textContent=
+atom3D?"2D VIEW":"3D VIEW";
+}
+
+function zoomAtom(direction){
+
+const atom=getAtom();
+if(!atom)return;
+
+atomZoom+=direction*.1;
+atomZoom=Math.max(.6,Math.min(1.5,atomZoom));
+
+atom.style.setProperty("--atom-zoom",atomZoom);
+
+document.getElementById("atomZoomText").textContent=
+"ZOOM "+Math.round(atomZoom*100)+"%";
+}
+
+function resetAtom(){
+
+const atom=getAtom();
+if(!atom)return;
+
+atomZoom=1;
+atomPaused=false;
+atom3D=true;
+atomRotating=true;
+
+atom.classList.remove("paused","flat","rotation-off");
+atom.classList.add("rotating");
+
+atom.style.setProperty("--atom-zoom",1);
+
+document.getElementById("atomPlayBtn").textContent="Ⅱ PAUSE";
+document.getElementById("atomRotateBtn").textContent="⟳ ROTATE ON";
+document.getElementById("atomViewBtn").textContent="2D VIEW";
+document.getElementById("atomZoomText").textContent="ZOOM 100%";
+}
+
+/* ELEMENT DETAILS */
+
 function showElement(number){
+
 const e=elements.find(x=>x.number===number);
 if(!e)return;
+
 const shells=shellDistribution(e.number);
 const neutrons=Math.round(Number(e.mass))-e.number;
+
 const detail=document.getElementById("elementDetail");
+
 detail.style.display="block";
+
+atomZoom=1;
+atomPaused=false;
+atom3D=true;
+atomRotating=true;
+
 detail.innerHTML=`
+
 <h2>${e.name} • ${e.bn}</h2>
+
 <div class="detail-symbol">${e.symbol}</div>
+
 <div class="detail-data">
-<div class="detail-item"><small>ATOMIC NUMBER</small><strong>${e.number}</strong></div>
-<div class="detail-item"><small>ATOMIC MASS</small><strong>${e.mass} u</strong></div>
-<div class="detail-item"><small>PROTONS</small><strong>${e.number}</strong></div>
-<div class="detail-item"><small>ELECTRONS (NEUTRAL ATOM)</small><strong>${e.number}</strong></div>
-<div class="detail-item"><small>APPROX. NEUTRONS</small><strong>${neutrons}</strong></div>
-<div class="detail-item"><small>CLASSIFICATION</small><strong>${e.category}</strong></div>
+
+<div class="detail-item">
+<small>ATOMIC NUMBER</small>
+<strong>${e.number}</strong>
 </div>
+
+<div class="detail-item">
+<small>ATOMIC MASS</small>
+<strong>${e.mass} u</strong>
+</div>
+
+<div class="detail-item">
+<small>PROTONS</small>
+<strong>${e.number}</strong>
+</div>
+
+<div class="detail-item">
+<small>ELECTRONS (NEUTRAL ATOM)</small>
+<strong>${e.number}</strong>
+</div>
+
+<div class="detail-item">
+<small>APPROX. NEUTRONS</small>
+<strong>${neutrons}</strong>
+</div>
+
+<div class="detail-item">
+<small>CLASSIFICATION</small>
+<strong>${e.category}</strong>
+</div>
+
+</div>
+
 <div class="atom-area">
-<h3>⚛ ATOM MODEL</h3>
-<div class="atom-model">${makeAtom(shells)}</div>
-<p class="atom-note">Illustrative Bohr-style shell model. Not to scale.</p>
+
+<h3>⚛ 3D ATOMIC VISUALIZATION</h3>
+
+<div class="atom-model rotating" id="atomModel">
+
+${makeAtom(shells)}
+
+</div>
+
+<div class="atom-controls">
+
+<button id="atomPlayBtn" onclick="toggleAtomPlay()">Ⅱ PAUSE</button>
+
+<button id="atomRotateBtn" onclick="toggleAtomRotation()">⟳ ROTATE ON</button>
+
+<button id="atomViewBtn" onclick="toggleAtomView()">2D VIEW</button>
+
+<button onclick="zoomAtom(1)">＋ ZOOM IN</button>
+
+<button onclick="zoomAtom(-1)">－ ZOOM OUT</button>
+
+<button onclick="resetAtom()">↻ RESET</button>
+
+</div>
+
+<div class="atom-zoom-info" id="atomZoomText">
+ZOOM 100%
+</div>
+
+<p class="atom-note">
+Interactive Bohr-style atomic visualization.
+Illustrative model, not to scale.
+</p>
+
 <div class="configuration">
 <strong>Shell Distribution:</strong><br>
 ${shells.join(" • ")}
 </div>
+
 <div class="configuration">
 <strong>Electron Configuration:</strong><br>
 ${electronConfiguration(e.number)}
 </div>
+
 </div>
-<button class="detail-close" onclick="closeElement()">CLOSE DETAILS</button>`;
-detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+
+<button class="detail-close" onclick="closeElement()">
+CLOSE DETAILS
+</button>
+`;
+
+detail.scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+
 }
+
 function closeElement(){
 document.getElementById("elementDetail").style.display="none";
 }
@@ -946,27 +1256,47 @@ updateClock();
 updateCountdown();
 createCards();
 renderElements();
+
 setInterval(updateClock,1000);
 setInterval(updateCountdown,1000);
 setInterval(timerLoop,250);
 
 /* SERVICE WORKER AUTO UPDATE */
 if("serviceWorker" in navigator){
+
 let refreshing=false;
+
 navigator.serviceWorker.addEventListener("controllerchange",()=>{
 if(refreshing)return;
 refreshing=true;
 window.location.reload();
 });
+
 window.addEventListener("load",async()=>{
+
 try{
-const registration=await navigator.serviceWorker.register("./service-worker.js",{updateViaCache:"none"});
+
+const registration=await navigator.serviceWorker.register(
+"./service-worker.js",
+{updateViaCache:"none"}
+);
+
 await registration.update();
-setInterval(()=>registration.update().catch(error=>console.log(error)),60000);
+
+setInterval(()=>{
+registration.update().catch(error=>console.log(error));
+},60000);
+
 console.log("DAKHIL EXAM-2027 AUTO UPDATE ACTIVE");
-}catch(error){console.error("Service Worker Error:",error)}
-});
+
+}catch(error){
+console.error("Service Worker Error:",error);
 }
+
+});
+
+}
+
 </script>
 </body>
 </html>
