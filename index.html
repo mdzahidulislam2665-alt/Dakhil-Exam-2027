@@ -360,6 +360,9 @@ return "dakhilDaily_"+[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),St
 };
 const SUBJECTS_KEY="dakhilCustomSubjects_v1";
 
+/* NEW: TIMER PERSISTENCE STORAGE */
+const TIMER_STORAGE_KEY="dakhilPersistentTimers_v2";
+
 let subjects=[...defaultSubjects],savedData={};
 try{
 subjects=subjects.concat(JSON.parse(localStorage.getItem(SUBJECTS_KEY))||[]);
@@ -368,6 +371,47 @@ savedData=JSON.parse(localStorage.getItem(TODAY_KEY()))||{};
 
 let timerStates=[];
 const grid=document.getElementById("subjectGrid");
+
+/* NEW: Load saved timer information */
+function loadTimerStorage(){
+try{
+return JSON.parse(localStorage.getItem(TIMER_STORAGE_KEY))||{};
+}catch(e){
+return {};
+}
+}
+
+function saveTimerStorage(){
+try{
+const data={};
+
+subjects.forEach((subject,i)=>{
+const state=timerStates[i];
+if(!state)return;
+
+data[subject.name]={
+duration:state.duration,
+remaining:state.remaining,
+running:state.running,
+lastStartedAt:state.lastStartedAt||0
+};
+});
+
+localStorage.setItem(TIMER_STORAGE_KEY,JSON.stringify(data));
+}catch(e){
+console.warn("Timer save failed:",e);
+}
+}
+
+/* Calculate actual remaining time using real timestamp */
+function getRemainingTime(state){
+if(!state)return 0;
+
+if(!state.running)return Math.max(0,state.remaining);
+
+const elapsed=(Date.now()-state.lastStartedAt)/1000;
+return Math.max(0,state.remaining-elapsed);
+}
 
 function formatTime(s){
 s=Math.ceil(s);
@@ -386,6 +430,8 @@ try{localStorage.setItem(TODAY_KEY(),JSON.stringify(d));}catch(e){}
 function createCards(){
 grid.innerHTML="";
 timerStates=[];
+
+const storedTimers=loadTimerStorage();
 
 subjects.forEach((s,i)=>{
 let done=!!savedData[i];
@@ -413,15 +459,49 @@ card.querySelector(".subject-name").textContent=s.name;
 card.querySelector(".subject-subtitle").textContent=s.subtitle;
 grid.appendChild(card);
 
-timerStates[i]={
+/* Restore previous timer state */
+const old=storedTimers[s.name];
+
+let state={
 remaining:done?0:s.duration,
 duration:s.duration,
 running:false,
-lastTick:0
+lastStartedAt:0
 };
+
+if(old && old.duration===s.duration && !done){
+state.remaining=Math.max(0,Math.min(s.duration,Number(old.remaining)||0));
+state.running=!!old.running;
+state.lastStartedAt=Number(old.lastStartedAt)||0;
+
+if(state.running){
+state.remaining=getRemainingTime(state);
+
+if(state.remaining<=0){
+state.remaining=0;
+state.running=false;
+done=true;
+savedData[i]=true;
+}
+}
+}
+
+if(done){
+state.remaining=0;
+state.running=false;
+}
+
+timerStates[i]=state;
+
+const checkbox=document.getElementById("check"+i);
+checkbox.checked=done;
+document.getElementById("doneBox"+i).classList.toggle("completed",done);
+
 renderTimer(i);
 });
 
+saveTimerStorage();
+saveDailyData();
 updateProgress();
 renderHistory();
 }
@@ -434,8 +514,11 @@ let p=document.getElementById("percent"+i);
 let c=document.getElementById("check"+i);
 if(!s||!t||!f||!p||!c)return;
 
-t.textContent=formatTime(s.remaining);
-let v=c.checked?100:(s.duration-s.remaining)/s.duration*100;
+const remaining=getRemainingTime(s);
+
+t.textContent=formatTime(remaining);
+
+let v=c.checked?100:(s.duration-remaining)/s.duration*100;
 v=Math.max(0,Math.min(100,v));
 f.style.width=v+"%";
 p.textContent=Math.round(v)+"% Complete";
@@ -444,27 +527,46 @@ p.textContent=Math.round(v)+"% Complete";
 function startTimer(i){
 let s=timerStates[i];
 let c=document.getElementById("check"+i);
-if(!s||!c||c.checked||s.remaining<=0)return;
+if(!s||!c||c.checked||getRemainingTime(s)<=0)return;
+
 if(!s.running){
+s.remaining=getRemainingTime(s);
+s.lastStartedAt=Date.now();
 s.running=true;
-s.lastTick=Date.now();
+saveTimerStorage();
+renderTimer(i);
 }
 }
 
 function pauseTimer(i){
-if(timerStates[i])timerStates[i].running=false;
+let s=timerStates[i];
+if(!s)return;
+
+if(s.running){
+s.remaining=getRemainingTime(s);
+s.running=false;
+s.lastStartedAt=0;
+saveTimerStorage();
+renderTimer(i);
+}
 }
 
 function resetTimer(i){
 let s=timerStates[i];
 if(!s)return;
+
 s.running=false;
 s.remaining=s.duration;
+s.lastStartedAt=0;
+
 let c=document.getElementById("check"+i);
 c.checked=false;
+
 document.getElementById("doneBox"+i).classList.remove("completed");
+
 renderTimer(i);
 saveDailyData();
+saveTimerStorage();
 updateProgress();
 renderHistory();
 }
@@ -472,45 +574,121 @@ renderHistory();
 function toggleComplete(i,v){
 let s=timerStates[i];
 if(!s)return;
+
 s.running=false;
+s.lastStartedAt=0;
 s.remaining=v?0:s.duration;
+
 document.getElementById("doneBox"+i).classList.toggle("completed",v);
+
 renderTimer(i);
 saveDailyData();
+saveTimerStorage();
 updateProgress();
 renderHistory();
 }
 
+/* NEW: Persistent real-time timer loop */
 function timerLoop(){
-let now=Date.now();
-timerStates.forEach((s,i)=>{
-if(!s?.running)return;
-s.remaining=Math.max(0,s.remaining-(now-s.lastTick)/1000);
-s.lastTick=now;
+let completedAny=false;
 
-if(s.remaining<=0){
+timerStates.forEach((s,i)=>{
+if(!s)return;
+
+if(s.running){
+const remaining=getRemainingTime(s);
+
+if(remaining<=0){
 s.remaining=0;
 s.running=false;
+s.lastStartedAt=0;
+
+let c=document.getElementById("check"+i);
+
+if(c){
+c.checked=true;
+document.getElementById("doneBox"+i).classList.add("completed");
+}
+
+completedAny=true;
+}else{
+/* Update display without changing original start timestamp */
+renderTimer(i);
+}
+}
+});
+
+if(completedAny){
+saveDailyData();
+saveTimerStorage();
+updateProgress();
+renderHistory();
+}
+}
+
+/* Save timer state when app is hidden or closed */
+document.addEventListener("visibilitychange",()=>{
+if(document.visibilityState==="hidden"){
+saveTimerStorage();
+saveDailyData();
+}
+});
+
+window.addEventListener("pagehide",()=>{
+saveTimerStorage();
+saveDailyData();
+});
+
+window.addEventListener("beforeunload",()=>{
+saveTimerStorage();
+saveDailyData();
+});
+
+/* Restore and synchronize timer when app returns */
+window.addEventListener("pageshow",()=>{
+let changed=false;
+
+timerStates.forEach((s,i)=>{
+if(!s||!s.running)return;
+
+if(getRemainingTime(s)<=0){
+s.remaining=0;
+s.running=false;
+s.lastStartedAt=0;
+
 let c=document.getElementById("check"+i);
 if(c){
 c.checked=true;
 document.getElementById("doneBox"+i).classList.add("completed");
 }
+
+changed=true;
+}
+
+renderTimer(i);
+});
+
+if(changed){
 saveDailyData();
+saveTimerStorage();
 updateProgress();
 renderHistory();
 }
-renderTimer(i);
 });
-}
 
 function updateProgress(){
 let done=0,prog=0;
+
 subjects.forEach((s,i)=>{
 let c=document.getElementById("check"+i);
 let t=timerStates[i];
+
 if(c?.checked)done++;
-if(t)prog+=(c?.checked?100:(t.duration-t.remaining)/t.duration*100);
+
+if(t){
+let remaining=getRemainingTime(t);
+prog+=(c?.checked?100:(t.duration-remaining)/t.duration*100);
+}
 });
 
 let n=subjects.length;
