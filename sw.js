@@ -1,65 +1,67 @@
 
-const CACHE_NAME = "dakhil-exam-2027-v6";
+const CACHE_NAME = "dakhil-exam-2027-v7";
 
 const APP_FILES = [
     "./",
     "./index.html",
     "./manifest.json",
-    "./icon-192.png"
+    "./icon-192.png",
+    "./icon-512.png"
 ];
 
 // INSTALL
 self.addEventListener("install", event => {
     event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(APP_FILES))
-            .then(() => self.skipWaiting())
+        caches.open(CACHE_NAME).then(cache => {
+            return cache.addAll(APP_FILES);
+        })
     );
+
+    self.skipWaiting();
 });
 
 // ACTIVATE
 self.addEventListener("activate", event => {
     event.waitUntil(
-        caches.keys()
-            .then(keys => Promise.all(
-                keys
-                    .filter(key =>
-                        key.startsWith("dakhil-exam-2027-") &&
-                        key !== CACHE_NAME
-                    )
-                    .map(key => caches.delete(key))
-            ))
-            .then(() => self.clients.claim())
+        caches.keys().then(cacheNames => {
+            return Promise.all(
+                cacheNames
+                    .filter(name => name.startsWith("dakhil-exam-2027-") && name !== CACHE_NAME)
+                    .map(name => caches.delete(name))
+            );
+        })
     );
+
+    self.clients.claim();
 });
 
 // FETCH
 self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
 
-    const url = new URL(event.request.url);
+    event.respondWith(
+        caches.match(event.request).then(cachedResponse => {
+            if (cachedResponse) {
+                return cachedResponse;
+            }
 
-    if (url.origin !== self.location.origin) return;
+            return fetch(event.request).then(response => {
+                if (
+                    response &&
+                    response.status === 200 &&
+                    new URL(event.request.url).origin === self.location.origin
+                ) {
+                    const responseCopy = response.clone();
 
-    if (event.request.mode === "navigate") {
-        event.respondWith(
-            fetch(event.request, {cache: "no-store"})
-                .then(response => {
-                    if (response.ok) {
-                        const copy = response.clone();
+                    caches.open(CACHE_NAME).then(cache => {
+                        cache.put(event.request, responseCopy);
+                    });
+                }
 
-                        caches.open(CACHE_NAME)
-                            .then(cache =>
-                                cache.put("./index.html", copy)
-                            );
-                    }
-
-                    return response;
-                })
-                .catch(async () => {
-                    return await caches.match("./index.html")
-                        || await caches.match("./");
-                })
-        );
-    }
+                return response;
+            }).catch(() => {
+                return caches.match("./index.html");
+            });
+        })
+    );
 });
