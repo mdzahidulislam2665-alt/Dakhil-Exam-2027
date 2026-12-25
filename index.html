@@ -49,6 +49,8 @@ visibility:hidden;
 pointer-events:none;
 }
 
+/* ===== ANIMATED ICON ===== */
+
 .splash-logo{
 width:88px;
 height:88px;
@@ -61,8 +63,25 @@ font-weight:900;
 color:#8CEBFF;
 background:linear-gradient(145deg,#164D80,#071B35);
 border:2px solid #54CFFF;
-box-shadow:0 0 20px #00AFFF70,0 0 55px #087BFF45;
-animation:splashZoom .65s cubic-bezier(.2,.8,.2,1) both;
+
+box-shadow:
+0 0 20px #00AFFF70,
+0 0 55px #087BFF45;
+
+animation:
+splashZoom .65s cubic-bezier(.2,.8,.2,1) both,
+iconPulse 3s ease-in-out 1s infinite;
+}
+
+@keyframes iconPulse{
+0%,100%{
+transform:scale(1);
+box-shadow:0 0 20px #00AFFF70,0 0 35px #087BFF35;
+}
+50%{
+transform:scale(1.10);
+box-shadow:0 0 30px #00D9FF,0 0 65px #087BFF90;
+}
 }
 
 .splash-title{
