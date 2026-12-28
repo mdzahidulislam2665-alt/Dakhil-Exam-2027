@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "dakhil-exam-2027-v8";
+const CACHE_NAME = "my-study-v1";
 
 const APP_FILES = [
     "./",
@@ -26,13 +26,16 @@ self.addEventListener("activate", event => {
         caches.keys().then(cacheNames => {
             return Promise.all(
                 cacheNames
-                    .filter(name => name.startsWith("dakhil-exam-2027-") && name !== CACHE_NAME)
+                    .filter(name =>
+                        (
+                            name.startsWith("dakhil-exam-2027-") ||
+                            name.startsWith("my-study-")
+                        ) && name !== CACHE_NAME
+                    )
                     .map(name => caches.delete(name))
             );
-        })
+        }).then(() => self.clients.claim())
     );
-
-    self.clients.claim();
 });
 
 // FETCH
@@ -60,7 +63,14 @@ self.addEventListener("fetch", event => {
 
                 return response;
             }).catch(() => {
-                return caches.match("./index.html");
+                if (event.request.mode === "navigate") {
+                    return caches.match("./index.html");
+                }
+
+                return new Response("Offline", {
+                    status: 503,
+                    statusText: "Offline"
+                });
             });
         })
     );
