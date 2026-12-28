@@ -10,115 +10,50 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <title>Dakhil Exam-2027</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{min-height:100vh;background:#050D1C;color:#F1F8FF;font-family:Arial,sans-serif;padding:12px 12px 100px;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 10% 12%,#1458A855,transparent 35%),radial-gradient(ellipse at 90% 28%,#8427B955,transparent 34%),linear-gradient(145deg,#030914,#09182D 55%,#080E21)}
 button,input{font:inherit}
-.page{display:none;animation:fade .3s ease}.page.active{display:block}
+.page{display:none;animation:fade .3s ease}
+.page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .card{padding:18px;border-radius:20px;background:linear-gradient(145deg,#123B63,#102443 60%,#302052);border:1px solid #4CAEFF;margin-bottom:14px}
-.card h2{color:#7FE9FF;font-size:19px}.card p{color:#B9D5EF;font-size:11px;line-height:1.8;margin-top:8px}
+.card h2{color:#7FE9FF;font-size:19px}
+.card p{color:#B9D5EF;font-size:11px;line-height:1.8;margin-top:8px}
 .home-title{text-align:center;color:#70E4FF;font-size:22px;font-weight:900;letter-spacing:1px;margin:8px 0 18px}
-.home-sub{text-align:center;color:#9FC4E6;font-size:10px;margin-top:-10px;margin-bottom:17px;letter-spacing:1px}
+.home-sub{text-align:center;color:#9FC4E6;font-size:10px;margin-top:-10px;margin-bottom:17px}
 
 /* INSTALL APP BUTTON */
-.install-app-btn{
-display:none;
-width:100%;
-margin:0 0 16px;
-padding:14px 12px;
-border:1px solid #68E8FF;
-border-radius:14px;
-background:linear-gradient(120deg,#1766A5,#174B83,#493078);
-color:#FFFFFF;
-font-size:14px;
-font-weight:900;
-letter-spacing:.5px;
-box-shadow:0 0 18px #00BFFF30;
-cursor:pointer;
-}
+.install-app-btn{display:none;width:100%;margin:0 0 16px;padding:14px 12px;border:1px solid #68E8FF;border-radius:14px;background:linear-gradient(120deg,#1766A5,#174B83,#493078);color:#FFFFFF;font-size:14px;font-weight:900;letter-spacing:.5px;box-shadow:0 0 18px #00BFFF30;cursor:pointer}
 .install-app-btn:active{transform:scale(.98)}
 .install-app-btn.show{display:block}
 
-/* HOME PAGE BOXES */
+/* HOME PAGE */
 .time-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-
-/* LIVE TIME — NEON BLUE */
-.time-card{
-padding:17px 12px;
-border-radius:18px;
-background:radial-gradient(circle at top right,#00D9FF30,transparent 65%),linear-gradient(145deg,#092D49,#071B31);
-border:1px solid #19DFFF;
-box-shadow:0 0 12px #00CFFF25,inset 0 0 15px #00CFFF12;
-position:relative;
-overflow:hidden;
-}
+.time-card{padding:17px 12px;border-radius:18px;background:radial-gradient(circle at top right,#00D9FF30,transparent 65%),linear-gradient(145deg,#092D49,#071B31);border:1px solid #19DFFF;box-shadow:0 0 12px #00CFFF25,inset 0 0 15px #00CFFF12;position:relative;overflow:hidden}
 .time-card small{font-size:9px;color:#7DEBFF;letter-spacing:1.5px}
 .time-card h2{font-size:clamp(16px,4.5vw,21px);margin-top:11px;color:#58E8FF;text-shadow:0 0 12px #00DFFF90;font-weight:900}
-
-/* DATE — NEON PURPLE */
-.date-card{
-background:radial-gradient(circle at top right,#C084FC35,transparent 65%),linear-gradient(145deg,#30204F,#17132E);
-border:1px solid #C084FC;
-box-shadow:0 0 12px #B76BFF25,inset 0 0 15px #B76BFF12;
-}
+.date-card{background:radial-gradient(circle at top right,#C084FC35,transparent 65%),linear-gradient(145deg,#30204F,#17132E);border:1px solid #C084FC;box-shadow:0 0 12px #B76BFF25,inset 0 0 15px #B76BFF12}
 .date-card small{color:#D9B5FF}
 .date-card h2{color:#D7A6FF;text-shadow:0 0 12px #C084FC90}
-
-/* EXAM COUNTDOWN — NEON GOLD */
-.exam-box{
-padding:20px 11px;
-border-radius:22px;
-text-align:center;
-background:radial-gradient(circle at top,#FFD16625,transparent 65%),linear-gradient(145deg,#49351A,#241B12,#382514);
-border:1px solid #FFD166;
-box-shadow:0 0 18px #FFB70325,inset 0 0 20px #FFB70310;
-}
+.exam-box{padding:20px 11px;border-radius:22px;text-align:center;background:radial-gradient(circle at top,#FFD16625,transparent 65%),linear-gradient(145deg,#49351A,#241B12,#382514);border:1px solid #FFD166;box-shadow:0 0 18px #FFB70325,inset 0 0 20px #FFB70310}
 .exam-box h2{color:#FFE08A;font-size:18px;text-shadow:0 0 12px #FFCA4B80}
 .exam-box p{color:#E9D4A5;margin:10px 0 16px;font-size:11px}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.count{
-background:linear-gradient(145deg,#382812,#21180E);
-border:1px solid #D9A441;
-border-radius:12px;
-padding:12px 2px;
-box-shadow:inset 0 0 12px #FFB70312;
-}
+.count{background:linear-gradient(145deg,#382812,#21180E);border:1px solid #D9A441;border-radius:12px;padding:12px 2px;box-shadow:inset 0 0 12px #FFB70312}
 .count strong{color:#FFD166;font-size:clamp(18px,5vw,24px);text-shadow:0 0 12px #FFB70390}
 .count small{display:block;color:#E9D4A5;margin-top:6px;font-size:8px}
-
-/* PERFORMANCE — NEON GREEN */
 .section-heading{margin:19px 0 12px;color:#7FE9FF;font-size:16px;text-shadow:0 0 10px #00CFFF45}
-.performance{
-display:flex;
-align-items:center;
-gap:16px;
-padding:16px;
-border-radius:20px;
-background:radial-gradient(circle at top right,#00FFA330,transparent 65%),linear-gradient(145deg,#103D35,#092821);
-border:1px solid #4DFFC0;
-box-shadow:0 0 15px #00FFA325,inset 0 0 15px #00FFA312;
-}
-.circle{
-width:88px;
-height:88px;
-border-radius:50%;
-display:grid;
-place-items:center;
-flex-shrink:0;
-background:conic-gradient(#57F0B6 var(--p,0%),#24574B 0);
-position:relative;
-box-shadow:0 0 15px #38FFB550;
-}
+.performance{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:radial-gradient(circle at top right,#00FFA330,transparent 65%),linear-gradient(145deg,#103D35,#092821);border:1px solid #4DFFC0;box-shadow:0 0 15px #00FFA325,inset 0 0 15px #00FFA312}
+.circle{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:conic-gradient(#57F0B6 var(--p,0%),#24574B 0);position:relative;box-shadow:0 0 15px #38FFB550}
 .circle:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#10372F}
 .circle div{position:relative;text-align:center}
 .circle strong{display:block;color:#7AFFCE;font-size:21px;text-shadow:0 0 10px #00FFA080}
 .performance h3{color:#A2FFDB;font-size:15px}
 .performance p{color:#B5E9D5;font-size:10px;line-height:1.7;margin-top:6px}
-
-/* MINI STATS — THREE DIFFERENT NEON COLORS */
 .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .mini-stat{border-radius:13px;text-align:center;padding:13px 3px;position:relative;overflow:hidden}
 .mini-stat:nth-child(1){background:linear-gradient(145deg,#103A59,#091F35);border:1px solid #36CFFF;box-shadow:0 0 12px #00CFFF20}
@@ -130,8 +65,10 @@ box-shadow:0 0 15px #38FFB550;
 .mini-stat strong{font-size:19px;display:block}
 .mini-stat small{font-size:9px;color:#D5E5F2}
 
+/* SUBJECTS */
 .subject-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 18px}
-.subject-title{color:#43DFFF;font-size:20px}.add-btn{border:1px solid #52DFFF;border-radius:11px;padding:10px;color:#D8F8FF;background:#174C83;font-size:10px;font-weight:bold}
+.subject-title{color:#43DFFF;font-size:20px}
+.add-btn{border:1px solid #52DFFF;border-radius:11px;padding:10px;color:#D8F8FF;background:#174C83;font-size:10px;font-weight:bold}
 .subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .subject-card{border-radius:17px;padding:12px 9px;display:flex;flex-direction:column;color:#12385A;background:linear-gradient(150deg,#EAF7FF,#CDEAFF);border:2px solid #73BFFF;min-width:0}
 .subject-card:nth-child(6n+2){background:linear-gradient(150deg,#EDFFF4,#CBF5DA);border-color:#72D9A0}
@@ -148,7 +85,9 @@ box-shadow:0 0 15px #38FFB550;
 .card-percent{text-align:center;font-size:10px;color:#245779;margin:8px 0 11px;font-weight:bold}
 .timer-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .timer-buttons button{border:0;border-radius:8px;padding:10px 1px;font-size:9px;font-weight:900}
-.start-btn{background:#078ED1;color:white}.pause-btn{background:#FFC857;color:#533500}.reset-btn{background:#EF476F;color:white}
+.start-btn{background:#078ED1;color:white}
+.pause-btn{background:#FFC857;color:#533500}
+.reset-btn{background:#EF476F;color:white}
 .done-box{background:#FFFFFF80;border:1px solid #91B8D3;border-radius:10px;padding:10px 6px;margin-top:10px;display:flex;align-items:center;gap:6px;min-height:48px}
 .done-box input{width:18px;height:18px;accent-color:#168BD1;flex-shrink:0}
 .done-box label{font-size:10px;line-height:1.4}
@@ -157,12 +96,17 @@ box-shadow:0 0 15px #38FFB550;
 .history-box h3{color:#83DFFF;font-size:15px;margin-bottom:10px}
 .history-item{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #FFFFFF16;font-size:11px;color:#C5D9EB}
 .history-item strong{color:#69E8B8}
+
+/* SCIENCE LAB */
 .lab-hero{padding:19px 15px;border-radius:20px;background:linear-gradient(140deg,#103E63,#18264D,#352052);border:1px solid #49CFFF;margin-bottom:14px}
-.lab-hero h2{color:#7DEBFF;font-size:22px}.lab-hero p{font-size:11px;color:#C0D8F0;line-height:1.8;margin-top:8px}
+.lab-hero h2{color:#7DEBFF;font-size:22px}
+.lab-hero p{font-size:11px;color:#C0D8F0;line-height:1.8;margin-top:8px}
 .lab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
 .lab-stat{background:#071A30;border:1px solid #316C91;padding:11px 4px;text-align:center;border-radius:11px}
-.lab-stat strong{display:block;color:#75E7FF;font-size:19px}.lab-stat small{color:#AFCDE5;font-size:9px}
-.search-box{margin:12px 0}.search-box input{width:100%;padding:13px;border:1px solid #3C91C4;border-radius:11px;background:#0B2038;color:white;font-size:13px;outline:none}
+.lab-stat strong{display:block;color:#75E7FF;font-size:19px}
+.lab-stat small{color:#AFCDE5;font-size:9px}
+.search-box{margin:12px 0}
+.search-box input{width:100%;padding:13px;border:1px solid #3C91C4;border-radius:11px;background:#0B2038;color:white;font-size:13px;outline:none}
 .filter-row{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
 .filter-btn{white-space:nowrap;background:#132B46;color:#BBD5EA;border:1px solid #3B6284;border-radius:20px;padding:8px 12px;font-size:10px}
 .filter-btn.active{background:#087CAF;color:white;border-color:#62DEFF}
@@ -228,13 +172,39 @@ box-shadow:0 0 15px #38FFB550;
 .reaction-detail p{font-size:12px;color:#D0E3F4;line-height:1.9;margin:8px 0}
 .reaction-detail .big-equation{font-size:clamp(16px,4.5vw,21px);font-weight:900;color:#E3C8FF;line-height:1.8;overflow-wrap:anywhere;padding:12px;background:#07182C;border-radius:12px;text-align:center}
 .reaction-empty{padding:22px;text-align:center;color:#B8D3E8;background:#102743;border-radius:14px;font-size:12px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:1000;padding:9px 9px calc(9px + env(safe-area-inset-bottom));background:#071426F2;backdrop-filter:blur(18px);border-top:1px solid #28618D;display:flex;gap:7px}
-.nav-btn{flex:1;border:1px solid #294D70;border-radius:13px;background:#10233D;color:#8EABC8;padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:bold}
-.nav-btn .nav-icon{font-size:19px}
+
+/* SOUND FREQUENCY TESTER */
+.frequency-hero{padding:20px 15px;border-radius:20px;text-align:center;background:radial-gradient(circle at top,#00DFFF25,transparent 65%),linear-gradient(145deg,#103E63,#17264D,#352052);border:1px solid #43DFFF;box-shadow:0 0 18px #00CFFF20;margin-bottom:14px}
+.frequency-hero h2{font-size:21px;color:#82EFFF;text-shadow:0 0 12px #00CFFF70}
+.frequency-hero p{font-size:11px;color:#B9D8F0;line-height:1.8;margin-top:8px}
+.frequency-display{margin:18px 0 8px;padding:18px 8px;border-radius:17px;background:linear-gradient(145deg,#06172B,#0A2541);border:1px solid #3CCFFF;box-shadow:inset 0 0 22px #00BFFF15,0 0 16px #00BFFF20}
+.frequency-display strong{display:block;font-size:clamp(35px,10vw,52px);color:#70E8FF;text-shadow:0 0 15px #00DFFF90;font-variant-numeric:tabular-nums}
+.frequency-display small{font-size:12px;color:#A7D8F1;letter-spacing:3px}
+.frequency-status{font-size:11px;color:#A7CDE8;margin-top:12px}
+.frequency-status.playing{color:#65FFB7}
+.frequency-control{padding:17px;border-radius:17px;background:linear-gradient(145deg,#123B63,#102443 60%,#302052);border:1px solid #4CAEFF;margin-bottom:12px}
+.frequency-control label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#CDEBFF;font-size:12px;font-weight:bold;margin-bottom:14px}
+.frequency-control label strong{color:#78EAFF;font-size:14px}
+.frequency-slider{width:100%;height:9px;appearance:none;-webkit-appearance:none;border-radius:20px;background:linear-gradient(90deg,#00CFFF,#9A72FF);outline:none;touch-action:pan-y}
+.frequency-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:23px;height:23px;border-radius:50%;background:#E9FCFF;border:3px solid #36DFFF;box-shadow:0 0 12px #00DFFF;cursor:pointer}
+.frequency-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#E9FCFF;border:3px solid #36DFFF;box-shadow:0 0 12px #00DFFF;cursor:pointer}
+.slider-range{display:flex;justify-content:space-between;color:#9FC5E2;font-size:9px;margin-top:10px}
+.frequency-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.frequency-presets button{padding:11px 3px;border:1px solid #477EAD;border-radius:10px;background:#102D4C;color:#BFEAFF;font-size:10px;font-weight:bold}
+.frequency-presets button:active{background:#087CAF}
+.frequency-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.frequency-buttons button{padding:15px 8px;border:0;border-radius:12px;font-size:13px;font-weight:900}
+.frequency-start{background:linear-gradient(120deg,#00A875,#087E66);color:#FFFFFF;box-shadow:0 0 15px #00FFA030}
+.frequency-stop{background:linear-gradient(120deg,#E64C68,#A82450);color:#FFFFFF;box-shadow:0 0 15px #FF456030}
+.frequency-note{padding:13px;border-radius:13px;background:#172B43;border:1px solid #456481;color:#B9D3E8;font-size:10px;line-height:1.8;margin-top:12px}
+.frequency-note strong{color:#FFE08A}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:1000;padding:9px 7px calc(9px + env(safe-area-inset-bottom));background:#071426F2;backdrop-filter:blur(18px);border-top:1px solid #28618D;display:flex;gap:5px}
+.nav-btn{flex:1;min-width:0;border:1px solid #294D70;border-radius:13px;background:#10233D;color:#8EABC8;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8px;font-weight:bold}
+.nav-btn .nav-icon{font-size:18px}
 .nav-btn.active{color:#8BEAFF;background:linear-gradient(145deg,#124A73,#142C50);border-color:#43CFFF}
 footer{text-align:center;color:#8DB8D9;font-size:10px;padding:25px 0 12px;line-height:2}
 
-/* PREMIUM CINEMATIC SPLASH */
+/* SPLASH */
 #appSplash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#164E82,#0A1B35 42%,#030914);transition:opacity .9s,visibility .9s}
 #appSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
 .splash-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(2px 2px at 80% 30%,#70E5FF,transparent),radial-gradient(2px 2px at 60% 80%,#fff,transparent),radial-gradient(2px 2px at 25% 70%,#A78BFA,transparent),radial-gradient(2px 2px at 90% 85%,#fff,transparent);background-size:240px 240px;animation:starMove 12s linear infinite}
@@ -256,9 +226,10 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:25px 0 12px;line-h
 .splash-loader{width:170px;height:5px;background:#183653;border-radius:20px;overflow:hidden;margin-top:12px}
 .splash-loader span{display:block;width:0;height:100%;background:linear-gradient(90deg,#00BFFF,#65F2FF,#B68AFF);animation:load 4.5s linear forwards}
 @keyframes load{to{width:100%}}
-@media(max-width:340px){.subject-grid{gap:7px}.subject-card{padding:9px 6px}.element-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.atom-model{width:245px;height:245px}.atom-controls button{font-size:9px}}
+@media(max-width:340px){.subject-grid{gap:7px}.subject-card{padding:9px 6px}.element-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.atom-model{width:245px;height:245px}.atom-controls button{font-size:9px}.nav-btn{font-size:7px}.nav-btn .nav-icon{font-size:16px}}
 </style>
 </head>
+
 <body>
 
 <div id="appSplash">
@@ -275,6 +246,7 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:25px 0 12px;line-h
 <div class="splash-loader"><span></span></div>
 </div>
 
+<!-- HOME PAGE -->
 <main id="homePage" class="page active">
 <h1 class="home-title">DAKHIL EXAM-2027</h1>
 <p class="home-sub">✦ YOUR JOURNEY TO SUCCESS ✦</p>
@@ -322,6 +294,7 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:25px 0 12px;line-h
 <footer>DAKHIL EXAM-2027<br>MY PERSONAL STUDY DASHBOARD<br>DEVELOPED BY XAHID ISLAM</footer>
 </main>
 
+<!-- SUBJECTS PAGE -->
 <main id="subjectsPage" class="page">
 <div class="subject-top">
 <h2 class="subject-title">📚 MY SUBJECTS</h2>
@@ -335,6 +308,7 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:25px 0 12px;line-h
 <footer>DAKHIL EXAM-2027<br>DEVELOPED BY XAHID ISLAM</footer>
 </main>
 
+<!-- CHEMICAL REACTIONS PAGE -->
 <main id="reactionsPage" class="page">
 <section class="lab-hero">
 <h2>🧪 CHEMICAL REACTIONS</h2>
@@ -367,6 +341,7 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:25px 0 12px;line-h
 <footer>CHEMISTRY SCIENCE LAB<br>LEARN • UNDERSTAND • PRACTICE<br>DEVELOPED BY XAHID ISLAM</footer>
 </main>
 
+<!-- PERIODIC TABLE PAGE -->
 <main id="periodicPage" class="page">
 <section class="lab-hero">
 <h2>⚛ PERIODIC TABLE</h2>
@@ -396,11 +371,91 @@ footer{text-align:center;color:#8DB8D9;font-size:10px;padding:25px 0 12px;line-h
 <footer>SCIENCE LAB • PERIODIC TABLE<br>118 ELEMENTS • DEVELOPED BY XAHID ISLAM</footer>
 </main>
 
+<!-- SOUND FREQUENCY TESTER PAGE -->
+<main id="frequencyPage" class="page">
+<section class="frequency-hero">
+<h2>〰 SOUND FREQUENCY TESTER</h2>
+<p>নিজের পছন্দমতো Frequency (Hz) এবং Volume নিয়ন্ত্রণ করে সাইন ওয়েভ শুনে পরীক্ষা করো।</p>
+
+<div class="frequency-display">
+<strong id="frequencyValue">440</strong>
+<small>HERTZ (Hz)</small>
+<div class="frequency-status" id="frequencyStatus">● STOPPED</div>
+</div>
+</section>
+
+<section class="frequency-control">
+<label for="frequencySlider">
+<span>〰 FREQUENCY</span>
+<strong id="frequencyLabel">440 Hz</strong>
+</label>
+<input
+id="frequencySlider"
+class="frequency-slider"
+type="range"
+min="20"
+max="20000"
+step="1"
+value="440"
+oninput="updateFrequencyControls()"
+>
+<div class="slider-range">
+<span>20 Hz</span>
+<span>20,000 Hz</span>
+</div>
+</section>
+
+<section class="frequency-control">
+<label for="volumeSlider">
+<span>🔊 VOLUME</span>
+<strong id="volumeLabel">5%</strong>
+</label>
+<input
+id="volumeSlider"
+class="frequency-slider"
+type="range"
+min="0"
+max="100"
+step="1"
+value="5"
+oninput="updateFrequencyControls()"
+>
+<div class="slider-range">
+<span>0% • MUTE</span>
+<span>100%</span>
+</div>
+</section>
+
+<section class="frequency-control">
+<label><span>QUICK FREQUENCY PRESETS</span></label>
+<div class="frequency-presets">
+<button onclick="setFrequencyPreset(100)">100 Hz</button>
+<button onclick="setFrequencyPreset(440)">440 Hz</button>
+<button onclick="setFrequencyPreset(1000)">1 kHz</button>
+<button onclick="setFrequencyPreset(2000)">2 kHz</button>
+</div>
+
+<div class="frequency-buttons">
+<button class="frequency-start" onclick="startFrequencyTone()">▶ START</button>
+<button class="frequency-stop" onclick="stopFrequencyTone()">■ STOP</button>
+</div>
+</section>
+
+<div class="frequency-note">
+<strong>⚠ নিরাপত্তা নির্দেশনা:</strong><br>
+শব্দ শোনার আগে ফোনের ভলিউম কম রাখবে। দীর্ঘ সময় ধরে উচ্চ ফ্রিকোয়েন্সির শব্দ শুনবে না। এই টুলের ভলিউম নিয়ন্ত্রণ ফোনের নিজস্ব ভলিউমের বিকল্প নয়।
+</div>
+
+<footer>SOUND FREQUENCY TESTER<br>SCIENCE LAB • DAKHIL EXAM-2027<br>DEVELOPED BY XAHID ISLAM</footer>
+</main>
+
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
 <button class="nav-btn active" id="homeNav" onclick="showPage('home')"><span class="nav-icon">⌂</span>HOME</button>
 <button class="nav-btn" id="subjectsNav" onclick="showPage('subjects')"><span class="nav-icon">▤</span>SUBJECTS</button>
 <button class="nav-btn" id="periodicNav" onclick="showPage('periodic')"><span class="nav-icon">⚛</span>PERIODIC</button>
 <button class="nav-btn" id="reactionsNav" onclick="showPage('reactions')"><span class="nav-icon">🧪</span>REACTIONS</button>
+<button class="nav-btn" id="frequencyNav" onclick="showPage('frequency')"><span class="nav-icon">〰</span>TESTER</button>
 </nav>
 
 <script>
@@ -483,20 +538,28 @@ window.addEventListener("load",()=>{
 setTimeout(()=>document.getElementById("appSplash")?.classList.add("hide"),5000);
 });
 
+/* PAGE NAVIGATION */
 function showPage(p){
-["home","subjects","periodic","reactions"].forEach(x=>{
+["home","subjects","periodic","reactions","frequency"].forEach(x=>{
 document.getElementById(x+"Page").classList.toggle("active",x===p);
 document.getElementById(x+"Nav").classList.toggle("active",x===p);
 });
+
+if(p!=="frequency"){
+stopFrequencyTone();
+}
+
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* LIVE CLOCK */
 function updateClock(){
 let d=new Date();
 document.getElementById("clock").textContent=d.toLocaleTimeString("en-GB");
 document.getElementById("today").textContent=d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
 }
 
+/* EXAM COUNTDOWN */
 function updateCountdown(){
 let diff=Math.max(0,new Date(2027,2,14)-new Date());
 document.getElementById("days").textContent=Math.floor(diff/86400000);
@@ -505,6 +568,134 @@ document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
 document.getElementById("seconds").textContent=Math.floor(diff%60000/1000);
 if(!diff)document.getElementById("message").textContent="পরীক্ষার দিন এসে গেছে!";
 }
+
+/* SOUND FREQUENCY TESTER ENGINE */
+let frequencyAudioContext=null;
+let frequencyOscillator=null;
+let frequencyGain=null;
+
+function getFrequencyValue(){
+return Number(document.getElementById("frequencySlider").value);
+}
+
+function getVolumeValue(){
+return Number(document.getElementById("volumeSlider").value);
+}
+
+function updateFrequencyControls(){
+const frequency=getFrequencyValue();
+const volume=getVolumeValue();
+
+document.getElementById("frequencyValue").textContent=frequency.toLocaleString("en-US");
+document.getElementById("frequencyLabel").textContent=frequency.toLocaleString("en-US")+" Hz";
+document.getElementById("volumeLabel").textContent=volume+"%";
+
+if(frequencyOscillator && frequencyAudioContext){
+frequencyOscillator.frequency.setTargetAtTime(
+frequency,
+frequencyAudioContext.currentTime,
+0.02
+);
+}
+
+if(frequencyGain && frequencyAudioContext){
+/* Output gain is deliberately limited for safer listening. */
+const safeGain=(volume/100)*0.12;
+frequencyGain.gain.setTargetAtTime(
+safeGain,
+frequencyAudioContext.currentTime,
+0.03
+);
+}
+}
+
+async function startFrequencyTone(){
+try{
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+
+if(!AudioContextClass){
+alert("তোমার ব্রাউজারে Web Audio API সাপোর্ট করছে না। Chrome দিয়ে চেষ্টা করো।");
+return;
+}
+
+if(frequencyOscillator){
+stopFrequencyTone();
+}
+
+if(!frequencyAudioContext){
+frequencyAudioContext=new AudioContextClass();
+}
+
+if(frequencyAudioContext.state==="suspended"){
+await frequencyAudioContext.resume();
+}
+
+frequencyOscillator=frequencyAudioContext.createOscillator();
+frequencyGain=frequencyAudioContext.createGain();
+
+frequencyOscillator.type="sine";
+frequencyOscillator.frequency.value=getFrequencyValue();
+
+const safeGain=(getVolumeValue()/100)*0.12;
+frequencyGain.gain.setValueAtTime(0,frequencyAudioContext.currentTime);
+frequencyGain.gain.linearRampToValueAtTime(
+safeGain,
+frequencyAudioContext.currentTime+0.08
+);
+
+frequencyOscillator.connect(frequencyGain);
+frequencyGain.connect(frequencyAudioContext.destination);
+
+frequencyOscillator.start();
+
+document.getElementById("frequencyStatus").textContent="● PLAYING";
+document.getElementById("frequencyStatus").classList.add("playing");
+updateFrequencyControls();
+
+}catch(error){
+console.error("Audio error:",error);
+alert("শব্দ চালু করা যায়নি। আবার START চাপ দিয়ে চেষ্টা করো।");
+stopFrequencyTone();
+}
+}
+
+function stopFrequencyTone(){
+if(frequencyOscillator){
+try{
+frequencyOscillator.stop();
+}catch(e){}
+try{
+frequencyOscillator.disconnect();
+}catch(e){}
+frequencyOscillator=null;
+}
+
+if(frequencyGain){
+try{
+frequencyGain.disconnect();
+}catch(e){}
+frequencyGain=null;
+}
+
+const status=document.getElementById("frequencyStatus");
+if(status){
+status.textContent="● STOPPED";
+status.classList.remove("playing");
+}
+}
+
+function setFrequencyPreset(value){
+document.getElementById("frequencySlider").value=value;
+updateFrequencyControls();
+}
+
+document.addEventListener("visibilitychange",()=>{
+if(document.visibilityState==="hidden"){
+stopFrequencyTone();
+}
+});
+
+window.addEventListener("pagehide",stopFrequencyTone);
 
 /* STUDY PLANNER */
 const defaultSubjects=[
@@ -834,15 +1025,10 @@ restoreRunningTimers();
 });
 
 function updateProgress(){
-let done=0,prog=0;
+let done=0;
 subjects.forEach((s,i)=>{
 let c=document.getElementById("check"+i);
-let t=timerStates[i];
 if(c?.checked)done++;
-if(t){
-let remaining=getRemainingTime(t);
-prog+=(c?.checked?100:(t.duration-remaining)/t.duration*100);
-}
 });
 let n=subjects.length;
 let p=n?Math.round(done/n*100):0;
@@ -1364,6 +1550,8 @@ updateCountdown();
 createCards();
 renderElements();
 renderReactions();
+updateFrequencyControls();
+
 setInterval(updateClock,1000);
 setInterval(updateCountdown,1000);
 setInterval(timerLoop,250);
