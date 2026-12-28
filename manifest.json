@@ -1,9 +1,8 @@
-
 {
   "id": "/Dakhil-Exam-2027/",
-  "name": "Dakhil Exam-2027",
-  "short_name": "Dakhil 2027",
-  "description": "Smart Dakhil Exam Study Planner",
+  "name": "My Study",
+  "short_name": "My Study",
+  "description": "My Study - Smart Learning and Science Laboratory",
   "start_url": "/Dakhil-Exam-2027/",
   "scope": "/Dakhil-Exam-2027/",
   "display": "standalone",
