@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "dakhil-exam-2027-v7";
+const CACHE_NAME = "dakhil-exam-2027-v8";
 
 const APP_FILES = [
     "./",
